@@ -32,4 +32,4 @@
 
 ## Paths
 
-`publish_site.ps1` and a few probes name paths on Ahmed's machine (the lane's notes folder, the clone at `C:\Users\ahmed\Desktop\nur-site`). Change them if the sources move.
+`publish_site.ps1` reads the build from `site/` beside `demos/` (wherever the sources are checked out) and publishes through the clone at `C:\Users\ahmed\Desktop\nur-site`. Change the clone's path if it moves.

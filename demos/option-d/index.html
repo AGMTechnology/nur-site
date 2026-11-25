@@ -569,7 +569,7 @@ body[data-route="home"] .foot{ display:none; }
 /* 3 · find: two words, the one heard turns green */
 .dt{ position:relative; display:grid; place-items:center; min-height:88px; border-radius:14px; background:#FFFFFF; box-shadow:0 4px 0 #E7DFCD, inset 0 0 0 2px #EFE7D6; font:400 30px/1.9 var(--f-ar); color:#22322C; transition:background-color .3s, box-shadow .3s; }
 @keyframes pickIt{ to{ background:#EAF7F0; box-shadow:0 4px 0 #0E7D55, inset 0 0 0 2px #17A673; } }
-/* phones: four cards (the lesson, a story, a verse, a situation), each a little larger for its width */
+/* phones: four cards (the lesson, a story, a verse, the Sunnah lesson), each a little larger for its width */
 @media (max-width:599.98px){ .orb--recite, .orb--letter{ display:none; } .orb{ --cwm:.9; } }
 @container (max-width:104px){ .orb--lesson .k{ display:none; } .orb--letter .v{ display:none; } }
 .phone-tilt{ transform-style:preserve-3d; transform:rotateY(-20deg) rotateX(10deg) rotateZ(-4deg); }
@@ -2628,6 +2628,7 @@ const Press = (() => {
      · The words (the story feature, the hero recipe: headline 5–8 words, a longer sub): « 3 · HISTOIRES », « Leurs
        histoires, comme si tu y étais. », and « Écouter ce passage »: Andre reads this page in French, the app's
        own take, its words shown as he reads. */
+  // (launch, W1) featP's last sentence: the Sunnah lessons, not the Situations (hidden for launch, #280)
   const STR3 = {
     featK: '3 · Histoires', featH: 'Les histoires derrière les versets.',
     featP: 'Prophètes et compagnons, racontés à voix haute en grandes pages illustrées, d’après le Coran et les récits authentiques. Ici, Bilal, debout sur la Kaaba. Tu apprends aussi les paroles de la sunna, pour pratiquer les bonnes manières au quotidien.',
@@ -3055,7 +3056,7 @@ const Press = (() => {
      fieldgen.py; the qāri's recordings are the page's own. The app's « redis-le » step needs a microphone, which a
      page can't have, so it is left out (Ahmed: « Yes good catch, no microphone »). */
   const STR2 = {
-    aria: 'Une leçon de Nūr : un verset', hear: 'Écoute le verset', listen: 'Écouter', find: 'Trouve le mot entendu',
+    aria: 'Une leçon de Nūr : un verset', hear: 'Écoute le verset', listen: 'Écouter', find: 'Trouve le mot entendu',   // (launch, W10) the app's title since QF20, as on the falling card
     replay: 'Réécouter le mot', check: 'Vérifier', cont: 'Continuer', wrongT: 'Ce n’est pas celui-là', wrongM: 'Écoute encore, puis touche le mot que tu as entendu.',
     retry: 'Réessayer', order: 'Remets le verset dans l’ordre', bank: 'Les mots', okT: 'C’est bien le verset !', oWrongT: 'Pas tout à fait dans cet ordre',
     oWrongM: 'Écoute comment le verset s’enchaîne, puis réessaie.', closeL: 'Les mots, dans l’ordre', again: 'Refaire la leçon',

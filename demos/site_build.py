@@ -5,7 +5,7 @@ plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and the assets. Every page
 (option-d/index.html) in its static mode (<html data-static="1">): it looks and moves the same; the build only fills in
 what the script would draw (the blog's cards, an article's text), translates the static words for /en/, and adds the
 head a crawler reads (title, description, canonical, hreflang, Open Graph, JSON-LD).
-Usage: python site_build.py   →   nur-257/site/"""
+Usage: python site_build.py   →   site/ (beside demos/), which publish_site.ps1 reads"""
 import html, io, json, os, re, shutil, sys, datetime
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
