@@ -9,7 +9,7 @@ PAGE = os.path.join(HERE, 'option-d', 'index.html')
 
 # newest first: the research's rank (SEO-BLOG-KEYWORDS-257 §4); the first three lead the blog
 ORDER = ['apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
-# pictures: Nūr's own art only (the app's story pages and situation scenes); a letter cover where none fits.
+# pictures: Nūr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
 # Arabic covers are copied from the app's data (quran-text.json 78:1, surah-meta.json 105)
 LOOK = {
   'apprendre-sourate': {'img': 'kawthar-p2', 'pos': '50% 50%', 'alt': {'fr': 'Des hommes assis ensemble sous un toit de palmes, à l’ombre.', 'en': 'Men sitting together in the shade of a palm-leaf roof.'}},
@@ -20,7 +20,8 @@ LOOK = {
   'memoriser-sans-oublier': {'img': 'nas-p6', 'pos': '50% 46%', 'alt': {'fr': 'Une femme au foulard jaune, calme, dans une pièce le soir.', 'en': 'A calm woman in a yellow headscarf, in a room in the evening.'}},
   'sourate-al-fil': {'typo': 'سُوْرَةُ الْفِيْلِ', 'gold': True},
   'prophete-youssouf': {'img': 'yusuf-p2', 'pos': '50% 22%', 'alt': {'fr': 'Un père assis avec ses fils devant des tentes, et un jeune garçon près de lui.', 'en': 'A father sitting with his sons by the tents, a young boy beside him.'}},
-  'eternuer-islam': {'img': 'sit-salam', 'pos': '50% 50%', 'alt': {'fr': 'Une famille réunie dans un salon, autour d’un thé.', 'en': 'A family gathered in a living room over tea.'}},
+  # (launch, P4) the app's own scene for this Sunnah (#280), no longer the Situation picture
+  'eternuer-islam': {'img': 'sunnah-yarhamuk-allah', 'pos': '50% 62%', 'alt': {'fr': 'Deux coussins sur un tapis, sous un arbre en fleurs, autour d’un plateau en cuivre.', 'en': 'Two cushions on a rug under a tree in blossom, around a brass tray.'}},
 }
 CATS = {'lire', 'memoriser', 'histoires', 'manieres'}
 BANNED = [r'\bmeilleur', r'\bbest\b', r'découvr', r'\bpour enfants\b', r'\bfor kids\b', r'\btélécharge', r'\bdownload now\b', r'\bn°\s*1\b', r'#1\b']
