@@ -79,6 +79,15 @@ def home(b, lang, w, h, shots=True, reduced=False):
     if reduced:   # the page as reduced motion draws it, to its foot
         for y in range(0, 40000, 400): page.evaluate(f'window.scrollTo(0, {y})'); time.sleep(.05)
         time.sleep(1.5); page.close(); return
+    # the Sunnah card in the orbit (D2): its words, measured, and a look where the page shows it before the push starts
+    z0 = page.evaluate(ZOOM)
+    card = page.evaluate("""(() => { const c = document.querySelector('#orbit .orb--sunnah, #orbit-front .orb--sunnah'); if (!c) return null;
+      const l = c.querySelector('.orb-lbl'), r = c.getBoundingClientRect(), q = l.getBoundingClientRect(), lh = parseFloat(getComputedStyle(l).lineHeight) || 13.75;
+      return { text: l.innerText.replace(/\\n/g, ' | '), cardW: Math.round(r.width), lblH: Math.round(q.height), lines: Math.round((q.height - 15) / lh), overflowX: l.scrollWidth > l.clientWidth,
+        font: getComputedStyle(l).fontFamily.split(',')[0] }; })()""")
+    print(tag, w, lang, 'sunnah card', json.dumps(card, ensure_ascii=False), 'zoom', z0, flush=True)
+    if shots and z0 and z0[0] > 120:
+        page.evaluate(f'window.scrollTo(0, {z0[0] - 20})'); time.sleep(1.6); shot(page, w, nm('0b-orbit')); page.evaluate('window.scrollTo(0, 0)'); time.sleep(1.2)
     # a tap on nūn in the phone: its sound and its card (scr-path-card)
     page.evaluate(MONKEY, 'page'); time.sleep(1.2)
     if shots: shot(page, w, nm('1-nun-card'))
@@ -151,7 +160,7 @@ addrs = [urlparse(u).path for u in re.findall(r'<loc>([^<]+)</loc>', sm)]
 others = [a for a in addrs if a not in ('/', '/en/')]
 SHOT_PAGES = {'/a-propos/': 1, '/en/about/': 1, '/confidentialite/': 1, '/en/privacy/': 1, '/conditions/': 1,
               '/blog/que-dire-quand-quelqu-un-eternue-islam/': 1, '/en/blog/what-to-say-when-someone-sneezes-in-islam/': 1,
-              'foot': ('/a-propos/', '/en/about/')}
+              '/mentions-legales/': 1, '/en/legal-notice/': 1, 'foot': ('/a-propos/', '/en/about/', '/mentions-legales/', '/en/legal-notice/')}
 with sync_playwright() as p:
     b = p.chromium.launch(args=ARGS)
     if ONLY: others = [a for a in others if a in SHOT_PAGES]
