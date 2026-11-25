@@ -21,7 +21,7 @@ LOOK = {
   'sourate-al-fil': {'typo': 'سُوْرَةُ الْفِيْلِ', 'gold': True},
   'prophete-youssouf': {'img': 'yusuf-p2', 'pos': '50% 22%', 'alt': {'fr': 'Un père assis avec ses fils devant des tentes, et un jeune garçon près de lui.', 'en': 'A father sitting with his sons by the tents, a young boy beside him.'}},
   # (launch, P4) the app's own scene for this Sunnah (#280), no longer the Situation picture
-  'eternuer-islam': {'img': 'sunnah-yarhamuk-allah', 'pos': '50% 62%', 'alt': {'fr': 'Deux coussins sur un tapis, sous un arbre en fleurs, autour d’un plateau en cuivre.', 'en': 'Two cushions on a rug under a tree in blossom, around a brass tray.'}},
+  'eternuer-islam': {'img': 'sunnah-yarhamuk-allah', 'pos': '50% 84%', 'alt': {'fr': 'Deux coussins sur un tapis, sous un arbre en fleurs, autour d’un plateau en cuivre.', 'en': 'Two cushions on a rug under a tree in blossom, around a brass tray.'}},
 }
 CATS = {'lire', 'memoriser', 'histoires', 'manieres'}
 BANNED = [r'\bmeilleur', r'\bbest\b', r'découvr', r'\bpour enfants\b', r'\bfor kids\b', r'\btélécharge', r'\bdownload now\b', r'\bn°\s*1\b', r'#1\b']
