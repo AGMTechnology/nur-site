@@ -300,7 +300,7 @@ Adults and teenagers (the store audience is 13+): someone who cannot read an Ara
 The Arabic language (vocabulary and grammar), tajwīd, fiqh (rulings) and creed.
 
 ## Price
-A subscription: yearly with a 7-day free trial, or monthly with no trial. The price is shown on the App Store and Google Play, for each country.
+A subscription, yearly or monthly. Each starts with a 7-day free trial for a first subscription. The price is shown on the App Store and Google Play for each country.
 
 ## Who makes Nūr
 Ahmed Agoummadane, as a private individual. The legal notice gives the details.
