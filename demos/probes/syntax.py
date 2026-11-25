@@ -1,7 +1,7 @@
 """Extract demo D's inline script and let node check its syntax."""
 import re, subprocess
 from pathlib import Path
-s = Path(r'C:\Users\ahmed\tools\lanes\notes\nur-257\demos\option-d\index.html').read_text(encoding='utf-8')
+s = Path(__file__).resolve().parent.parent.joinpath('option-d', 'index.html').read_text(encoding='utf-8')   # (launch) the page beside these probes
 scripts = re.findall(r'<script>(.*?)</script>', s, flags=re.S)
 out = Path(__file__).with_name('_inline.js')
 out.write_text(max(scripts, key=len), encoding='utf-8')

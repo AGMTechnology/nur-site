@@ -1,10 +1,12 @@
-# v82: publish the built site (nur-257\site, from site_build.py) to the public repo AGMTechnology/nur-site, which GitHub
-# Pages serves at getnurapp.com (the CNAME file in the build). The repo holds the built files only; their sources stay
-# in this lane's notes until /lead moves them. Mirrors the build into a local clone (keeping .git), commits, pushes.
+# v82: publish the built site (site\, from site_build.py) to the public repo AGMTechnology/nur-site, which GitHub
+# Pages serves at getnurapp.com (the CNAME file in the build). The repo holds the built files only; their sources are
+# the `source` branch of the same repo. Mirrors the build into a local clone (keeping .git), commits, pushes.
 # Usage: powershell -File publish_site.ps1 -Message "what changed"
 param([Parameter(Mandatory = $true)][string]$Message)
 $ErrorActionPreference = 'Stop'
-$src = 'C:\Users\ahmed\tools\lanes\notes\nur-257\site'
+# (launch) the build is the site\ folder next to demos\, where site_build.py writes it (its OUT), in whichever checkout
+# runs this script. It read nur-257\site before, a lane folder that no longer exists.
+$src = Join-Path (Split-Path $PSScriptRoot -Parent) 'site'
 $repo = 'C:\Users\ahmed\Desktop\nur-site'
 if (-not (Test-Path "$src\index.html")) { throw "no build in ${src}: run site_build.py first" }
 if (-not (Test-Path "$repo\.git")) { git clone -q https://github.com/AGMTechnology/nur-site.git $repo }
