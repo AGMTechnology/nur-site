@@ -291,19 +291,19 @@ Nūr is a mobile app for iOS and Android, in French and English. Its French line
 - **Reading the Quran**, starting from the first Arabic letter: the letters, joined letters, the vowel marks, then the page of the Quran itself. At the end of the reading part, a learner reads al-Fātiḥah and al-Ikhlāṣ from the page, unaided.
 - **Memorising the Quran**, surah by surah: al-Fātiḥah, then Juzʾ ʿAmma, then on through the Quran. Each passage is heard recited by Shaykh Maḥmūd Khalīl al-Ḥuṣarī, read along, read alone, then recited from memory; the app listens and shows which word to say again. A spaced revision brings back what the learner knows.
 - **Stories** of the prophets and companions, and the stories behind surahs, told aloud on illustrated pages, from the Quran and reports graded authentic.
-- **Good manners**: everyday situations and the words of the sunnah (for example, what to say when someone sneezes).
+- **Good manners**: the words of the sunnah (what to say before eating, when someone sneezes, before sleep), learnt in Arabic with how to say them and what they mean, said aloud while Nūr listens, then brought back in the daily revision.
 
 ## Who it is for
 Adults and teenagers (the store audience is 13+): someone who cannot read an Arabic letter yet, someone who reads and wants to memorise, and someone who wants the stories and manners. A household can share one account with several learners.
 
 ## What Nūr does not teach (at launch)
-The Arabic language (vocabulary and grammar), tajwīd, fiqh (rulings) and creed. Nūr makes no claim of review by scholars.
+The Arabic language (vocabulary and grammar), tajwīd, fiqh (rulings) and creed.
 
 ## Price
 A subscription: yearly with a 7-day free trial, or monthly with no trial. The price is shown on the App Store and Google Play, for each country.
 
 ## Who makes Nūr
-Ahmed, as a private individual. The legal notice gives the details.
+Ahmed Agoummadane, as a private individual. The legal notice gives the details.
 
 ## Privacy
 When the app listens to a recitation, it does so on the phone; recordings never leave it. Nūr shows no advertising and carries no advertising tracker.
