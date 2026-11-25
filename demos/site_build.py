@@ -61,7 +61,7 @@ def to_english(s):
     def text(m):
         raw = m.group(1); k = fold(html.unescape(raw))
         if k in EN_TEXT:
-            lead = re.match(r'^\s*', raw).group(0); trail = re.search(r'\s*$', raw).group(0)
+            lead = re.match(r'^(?:\s|&nbsp;)*', raw).group(0); trail = re.search(r'(?:\s|&nbsp;)*$', raw).group(0)   # (launch) a &nbsp; before the words is kept: « Download the app », not « Downloadthe app »
             return '>' + lead + esc(EN_TEXT[k]).replace('&#x27;', '’') + trail + '<'
         return m.group(0)
     def attr(m):
