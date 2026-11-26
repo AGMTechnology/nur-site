@@ -1,7 +1,7 @@
 """v62 probe: how long each review card is readable. Reach the sky, then sweep the line's progress f from 0 to 1 by
 setting the sky's wanted state directly (two frames each), and project each card's corners with the live camera.
 Readable = the card fully drawn (opacity ≥ .95), wholly on screen, and at least 34 % of the screen wide (22 % on
-phones is too small: 42 %). Prints, per card, the readable stretch in px of scroll (the way spans 4.5 screens)."""
+phones is too small: 42 %). Prints, per card, the readable stretch in px of scroll (the way's length is read from the page's SKY)."""
 import sys, threading, functools, http.server, socketserver, time, json
 from playwright.sync_api import sync_playwright
 folder, port = sys.argv[1], int(sys.argv[2])
@@ -46,7 +46,8 @@ with sync_playwright() as p:
         ok = page.evaluate("!!(__press.skyRaw() && __press.skyRaw().gl && __press.skyRaw().active)")
         if not ok: print(w, "sky not reached"); page.close(); continue
         res = page.evaluate(SWEEP, .34 if w >= 600 else .42)
-        px = h * 5.5
+        way = page.evaluate(r"(() => { const m = /draw: \[([\d.]+), ([\d.]+)\]/.exec([...document.scripts].map(s => s.textContent).join('')); return m ? +m[2] - +m[1] : 5.5; })()")
+        px = h * way   # (launch) the way's length in screens, read from the page's SKY (5.5 for seven cards, 4.5 for five)
         for k, r in enumerate(res):
             print(w, f"card {k + 1}", "never readable" if not r else f"f {r[0]:.3f}–{r[1]:.3f}  ≈ {round((r[1] - r[0]) * px)} px of scroll")
         page.close()

@@ -360,8 +360,7 @@ body.gated .after .foot{ display:block; }
 /* v64: the flash into the book; v66: the same light, kept apart from the run, falls on the hero (loopHome) */
 .sky-flash{ position:fixed; inset:0; z-index:8; pointer-events:none; visibility:hidden; opacity:0; background:radial-gradient(circle at 50% 46%, #FFFFFF 0%, #FFFAEC 34%, #FCE8B4 72%, #F5C866 100%); }
 .sky-stars{ position:fixed; inset:0; z-index:5; width:100%; height:100%; display:block; visibility:hidden; pointer-events:none; }
-/* the proofs: the stores' notes and three voices (placeholders until real ones exist, and marked so), then four facts
-   from the claim ledger (legal-claims.md) and the app's own content */
+/* kept from v55's proofs section (the testers' reviews now live in the sky, drawProof): a no-wrap span, a feature's detail row */
 .nw{ white-space:nowrap; }
 .feat .feat-d{ display:grid; grid-template-columns:36px 1fr; gap:12px; align-items:center; margin-top:20px; }
 .feat-d b{ width:36px; height:36px; border-radius:50%; background:#F5B027; box-shadow:0 3px 0 #C98D0C; color:#FFFFFF; display:grid; place-items:center; }
@@ -3335,8 +3334,11 @@ const Press = (() => {
      and a the a mock phone with the app ». words: the stars write the line in front of the book; spread: its letters fly
      apart as the camera goes through; dive: the camera into the book; flash: the light rises, the last screen takes the
      sky's place under it, the light falls; drop: the screen's pieces fall into place, one after another */
-  const SKY = { lift: 1.3, ext: 1.25, morph: [.6, 2.4], birth: [1.55, 2.1], draw: [2.1, 7.6], plug: [7.6, 7.9], settle: [7.9, 8.4],
-    words: [8.2, 9.0], solid: [8.85, 9.15], dive: [9.15, 10.1], spread: [9.2, 9.75], flash: [9.75, 10.1], end: 10.1 };
+  // (launch) five cards, not seven: the way goes back to its v62 length (2.1 → 6.6), the one v63 lengthened by a screen
+  // « so the seven cards each get their own stretch »; each of the five still gets more (0.63 screen between two, was 0.51),
+  // and every later part moves up one screen
+  const SKY = { lift: 1.3, ext: 1.25, morph: [.6, 2.4], birth: [1.55, 2.1], draw: [2.1, 6.6], plug: [6.6, 6.9], settle: [6.9, 7.4],
+    words: [7.2, 8.0], solid: [7.85, 8.15], dive: [8.15, 9.1], spread: [8.2, 8.75], flash: [8.75, 9.1], end: 9.1 };
   /* v65, Ahmed: « The letter needs to turn into real letters, not just stay with stars + I have to scroll too much for
      the jump into the book, I scroll but nothing happens before going through the letters and the jump ». solid: the
      written stars become the line itself, real letters, as they settle; the dive now starts as they do, moving from the
@@ -3386,37 +3388,30 @@ const Press = (() => {
 
   /* v58, Ahmed: « During the fly into the book there is a lot of empty space ... I want stars to form proofs cards like
      the book then transform into a true proof card when camera is in a good position to read their text, make them
-     horizontally angled ». (v59: testimonials only.) Seven proofs stand beside the way, left and right in turn, at the camera's height, turned
+     horizontally angled ». (v59: testimonials only.) The proofs stand beside the way, left and right in turn, at the camera's height, turned
      toward it. Stars gather into each one's outline as it comes into view (as the book's do); when the camera is at
      reading distance the outline becomes the card itself, drawn in the site's own card (cream, the hard lower edge,
-     the kicker, the display face). The notes and voices are placeholders, tagged « Exemple » on the card; the facts are
-     v55's, from the claim ledger. */
+     the kicker, the display face). (launch: five testers' reviews, see below.) */
   const plain = t => t.replace(/<[^>]+>/g, '');
-  /* v59, Ahmed: « The proof cards needs to be only testimonials, no other card, only user commentaries ».
-     v60, Ahmed: « how a testimonial is written without sounding like it was written by AI ». Store cards (stars, a title,
-     a pseudonym, the text as typed), written on real reviews' skeletons (research/TESTIMONIALS.md §6). Placeholders for
-     the private demo only, each tagged « Exemple »: French law bans invented reviews on the live site (L121-4, 28°) */
+  /* (launch, 2026-11-26) the testers' own reviews, Ahmed's ruling of 2026-11-25: each card shows the tester's own stars,
+     their words and their first name, nothing else (no title, no tag, no store). Five people who tested Nūr before its
+     launch, collected in November 2026, quoted with their consent (the legal notice's « Avis » section says so). The
+     quotes are TESTER-REVIEWS.md's, word for word (cut to fit a card, ~215 characters, never reworded); the English
+     page carries a faithful translation of each. [stars, first name, quote] */
   const TESTIMONIALS = [
-    [5, 'Merci', 'oum.samira', 'J’ai appris les lettres avec cette appli, à 52 ans. Je lis la Fatiha toute seule, encore lentement. Merci pour le travail'],
-    [5, 'Top', 'Karim B.', "10 min le matin dans le métro, pas tous les jours j'avoue. Ça fait 3 semaines et je reconnais déjà pas mal de lettres. Je recommande"],
-    [4, 'Ça revient', 'youss_93', "Salam, j'avais fait l'arabe à la mosquée quand j'étais petit et j'avais presque tout oublié. Ça revient plus vite que je pensais franchement. Par contre faut que je m'y tienne, j'ai sauté 4 jours la semaine dernière"],
-    [5, 'Très bonne application', 'Claire D.', 'Très bonne application. En tant que convertie j’avais personne pour m’apprendre à lire, là je suis à la lettre 12 et je me sens pas bête quand je me trompe.'],
-    [5, 'Super', 'Ibrahima S.', "Très bien expliqué même pour un débutant comme moi. Qu'Allah vous récompense"],
-    [5, 'Le micro', 'mehdi.r', "Le fait qu'elle m'écoute c'est ce qui m'a convaincu, avant je me filmais pour me réécouter. Bon des fois je dois redire le même mot 3-4 fois avant qu'il passe mais c'est souvent moi qui mâche les mots 😅"],
-    [5, 'Enfin en français', 'Nadia K.', 'Je cherchais depuis longtemps une appli en français pour apprendre à lire le coran, la plupart sont en anglais et je comprends pas grand chose. Ici tout est expliqué simplement, les lettres une par une puis les mots. J’aime beaucoup les histoires aussi, celle de Yunus je l’ai écoutée deux fois. Je fais ma leçon le soir au lieu de traîner sur mon téléphone, j’en suis à la sourate Al-Ikhlas que j’arrive à lire presque seule'],
+    [5, 'Karim', 'J’ai 34 ans et je n’ai jamais su lire le Coran en arabe. J’avais un peu honte de reprendre l’alphabet à mon âge. Avec Nūr, je peux apprendre tranquillement, sans avoir à me justifier auprès de personne.'],
+    [5, 'Sarah', 'Mon fils a commencé à me poser des questions sur les prophètes. Maintenant, on découvre certaines histoires ensemble avant de dormir. C’est devenu notre petit rituel.'],
+    [4, 'Yassine', 'Quand j’étais petit, je connaissais beaucoup de sourates. Ce que j’aime avec Nūr, c’est que l’application me fait réviser ce que j’ai déjà appris au lieu de simplement passer à la suite.'],
+    [5, 'Emma', 'J’avais une dizaine d’applications, des vidéos YouTube enregistrées et plein de favoris. Mais je ne savais jamais quoi apprendre en premier. Nūr me donne enfin un chemin à suivre.'],
+    [4, 'Mehdi', 'Je n’ai pas vraiment le temps de suivre des cours. J’ai commencé par écouter les histoires pendant mes trajets en train. Finalement, je me suis aussi mis à apprendre de nouvelles sourates.'],
   ];
   if (EN) TESTIMONIALS.splice(0, TESTIMONIALS.length,
-    [5, 'Thank you', 'oum.samira', 'Learned the letters with this app at 52. I can read al-Fatiha on my own now, slowly but I get there. Thank you for all your work'],
-    [5, 'Great', 'Karim B.', '10 mins on the train in the morning, not every day I’ll admit. Three weeks in and I already recognise quite a few letters. Would recommend'],
-    [4, 'It’s coming back', 'youss_93', 'Salam, I did Arabic at the mosque as a kid and forgot nearly all of it. Honestly it’s coming back faster than I thought. Need to stick with it though, I skipped 4 days last week'],
-    [5, 'Really good app', 'Claire D.', 'Really good app. As a convert I had no one to teach me to read. I’m on letter 12 now and I don’t feel stupid when I get it wrong.'],
-    [5, 'Brilliant', 'Ibrahima S.', 'Really well explained, even for a complete beginner like me. May Allah reward you'],
-    [5, 'The mic', 'mehdi.r', 'What sold me is that it listens. I used to record myself to play it back. Sometimes I say the same word 3 or 4 times before it accepts it, but usually that’s me mumbling 😅'],
-    [5, 'Clear and calm', 'Nadia K.', 'Everything is explained simply, the letters one by one, then the words. Love the stories too, I’ve listened to Yunus twice. I do my lesson in the evening instead of scrolling on my phone.']);
-  /* v61, Ahmed: « the review placeholder stays and we change them little by little when they got in ». A real review is
-     the same entry with two more fields, where it was published and when ([stars, title, who, body, 'App Store',
-     'mars 2027']), copied word for word; its card then names them where a placeholder says « Exemple » */
-  const PROOFS = TESTIMONIALS.map(q => ({ kind: 'review', ex: !q[4], q }));
+    [5, 'Karim', 'I’m 34 and I’ve never known how to read the Quran in Arabic. I was a little ashamed to go back to the alphabet at my age. With Nūr, I can learn in peace, without having to justify myself to anyone.'],
+    [5, 'Sarah', 'My son started asking me questions about the prophets. Now we discover some of the stories together before bed. It’s become our little ritual.'],
+    [4, 'Yassine', 'When I was little, I knew a lot of surahs. What I like about Nūr is that the app makes me revise what I’ve already learned instead of just moving on to the next thing.'],
+    [5, 'Emma', 'I had about ten apps, saved YouTube videos and loads of bookmarks. But I never knew what to learn first. Nūr finally gives me a path to follow.'],
+    [4, 'Mehdi', 'I don’t really have time to take classes. I started by listening to the stories on my train journeys. In the end, I also started learning new surahs.']);
+  const PROOFS = TESTIMONIALS.map(q => ({ kind: 'review', q }));
   function drawProof(x, p) {
     const W = 1024, H = 640, F = '"Baloo 2 Nur", "Baloo 2", Nunito, sans-serif', B = 'Nunito, "Segoe UI", sans-serif';
     x.clearRect(0, 0, W, H); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
@@ -3427,11 +3422,6 @@ const Press = (() => {
       for (const w of t.split(' ')) { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > maxW && line) { out.push(line); line = w; } else line = tt; }
       if (line) out.push(line); return out; };
     const kicker = (t, y) => { x.font = `800 30px ${B}`; x.letterSpacing = '4px'; x.fillStyle = '#0E7D55'; x.fillText(t.toUpperCase(), 72, y); x.letterSpacing = '0px'; };
-    if (p.ex) {   // the placeholder's tag, as on v55's section
-      x.font = `800 24px ${B}`; x.letterSpacing = '3px'; const t = tr('EXEMPLE', 'EXAMPLE'), tw = x.measureText(t).width;
-      x.setLineDash([10, 8]); x.lineWidth = 3; x.strokeStyle = '#E2C77E'; x.beginPath(); x.roundRect(W - 72 - tw - 36, 50, tw + 36, 46, 23); x.stroke(); x.setLineDash([]);
-      x.fillStyle = '#8A6508'; x.fillText(t, W - 72 - tw - 18, 82); x.letterSpacing = '0px';
-    }
     if (p.kind === 'rate') {
       kicker(tr('Sur les stores', 'On the stores'), 82);
       [['4,9', 'App Store', 72], ['4,8', 'Google Play', 540]].forEach(([n, st, x0]) => {
@@ -3440,19 +3430,15 @@ const Press = (() => {
         x.font = `800 38px ${B}`; x.fillStyle = 'rgba(34,50,44,.72)'; x.fillText(st, x0 + 4, 482);
       });
     } else if (p.kind === 'review') {
-      // a store card: stars, the title, the text as typed (the largest size from 40 px that fits), the pseudonym
-      const [st, title, who, body, src, when] = p.q;
-      if (src) {   // a real review: where and when it was published, top right
-        x.font = `800 26px ${B}`; x.fillStyle = 'rgba(34,50,44,.55)'; x.textAlign = 'right';
-        x.fillText([src, when].filter(Boolean).join(' · '), W - 72, 84); x.textAlign = 'left';
-      }
+      // (launch) a tester's card: their own stars, their words (the largest size from 40 px that fits), their first name.
+      // The words take the place the title had: they start under the stars and may run to just above the name
+      const [st, who, body] = p.q;
       x.font = `700 46px ${B}`; const full = '★'.repeat(st);
       x.fillStyle = '#F5B027'; x.fillText(full, 70, 112);
       x.fillStyle = '#E4DCC9'; x.fillText('★'.repeat(5 - st), 70 + x.measureText(full).width, 112);
-      x.font = `800 48px ${F}`; x.fillStyle = '#22322C'; x.fillText(title, 72, 184);
       let fs = 40, lines = [];
-      for (; fs >= 24; fs -= 2) { lines = wrap(body, `600 ${fs}px ${B}`, W - 144); if (lines.length * fs * 1.38 <= 310) break; }
-      x.fillStyle = 'rgba(34,50,44,.84)'; lines.forEach((l, k) => x.fillText(l, 72, 228 + fs + k * fs * 1.38));
+      for (; fs >= 24; fs -= 2) { lines = wrap(body, `600 ${fs}px ${B}`, W - 144); if (lines.length * fs * 1.38 <= 370) break; }
+      x.fillStyle = 'rgba(34,50,44,.84)'; lines.forEach((l, k) => x.fillText(l, 72, 160 + fs + k * fs * 1.38));
       x.font = `800 32px ${B}`; x.fillStyle = 'rgba(34,50,44,.6)'; x.fillText(who, 72, 566);
     } else if (p.kind === 'quote') {
       const [i, n, a, q] = p.q;
@@ -3481,7 +3467,7 @@ const Press = (() => {
     }
     const nE = Math.round(n * .1);
     for (let i = 0; i < nE; i++) out.push([-w / 2 + R + (w - 2 * R) * i / nE, -h / 2 - h * .035, EDGE, 2.4]);
-    const rows = [[h * .3, .36, EM], [h * .1, .72, CREAM], [h * .06, .7, CREAM], [-h * .14, .82, DIM], [-h * .26, .64, DIM]];
+    const rows = [[h * .34, .3, EM], [h * .2, .82, CREAM], [h * .11, .8, CREAM], [h * .02, .84, CREAM], [-h * .07, .6, CREAM], [-h * .36, .2, DIM]];   // (launch) stars, the words, the name
     const nR = n - out.length;
     for (let i = 0; i < nR; i++) { const [y, len, c] = rows[i % rows.length]; out.push([-w / 2 + w * .1 + Math.random() * w * len, y + (Math.random() - .5) * 2.4, c, 2.6]); }
     return out;
