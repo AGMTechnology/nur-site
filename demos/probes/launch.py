@@ -88,7 +88,7 @@ def home(b, lang, w, h, shots=True, reduced=False):
     print(tag, w, lang, 'sunnah card', json.dumps(card, ensure_ascii=False), 'zoom', z0, flush=True)
     if shots and z0 and z0[0] > 120:
         page.evaluate(f'window.scrollTo(0, {z0[0] - 20})'); time.sleep(1.6); shot(page, w, nm('0b-orbit')); page.evaluate('window.scrollTo(0, 0)'); time.sleep(1.2)
-    # a tap on nūn in the phone: its sound and its card (scr-path-card)
+    # a tap on nūn in the phone: its sound and its card (scr-path-card-<lang>)
     page.evaluate(MONKEY, 'page'); time.sleep(1.2)
     if shots: shot(page, w, nm('1-nun-card'))
     # the push into the phone: the drawn Path (D1), frames along the zoom (ScrollTrigger's own start and end)
