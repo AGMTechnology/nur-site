@@ -1,7 +1,10 @@
 """v62 probe: how long each review card is readable. Reach the sky, then sweep the line's progress f from 0 to 1 by
 setting the sky's wanted state directly (two frames each), and project each card's corners with the live camera.
 Readable = the card fully drawn (opacity ≥ .95), wholly on screen, and at least 34 % of the screen wide (22 % on
-phones is too small: 42 %). Prints, per card, the readable stretch in px of scroll (the way's length is read from the page's SKY)."""
+phones is too small: 42 %). Prints, per card, the readable stretch in px of scroll (the way's length is read from the page's SKY).
+⚠️ (launch, 2026-11-26) Stale since v63, when the cards stopped following the camera: on the built site it reaches the
+sky but reports every card « never readable », while the cards show whole and opaque at their moments. Use launch.py,
+which projects each card with the live camera at its reading moment."""
 import sys, threading, functools, http.server, socketserver, time, json
 from playwright.sync_api import sync_playwright
 folder, port = sys.argv[1], int(sys.argv[2])
@@ -36,13 +39,16 @@ with sync_playwright() as p:
     for w, h in sizes:
         page = b.new_page(viewport={"width": w, "height": h}); page.add_init_script(INIT)
         page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle"); time.sleep(2)
+        page.evaluate("(() => { const b = document.querySelector('[data-c=\"no\"]'); if (b) b.click(); })()"); time.sleep(.5)   # (launch) the cookie banner, answered
         for y in range(0, 6000, 90): page.evaluate(f"window.scrollTo(0, {y})"); time.sleep(.03)
         time.sleep(2)
         bb = page.query_selector("#hero-node").bounding_box()
         page.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); page.mouse.down(); time.sleep(.1); page.mouse.up(); page.mouse.move(w * .9, h * .5)
         time.sleep(11.5)
         page.keyboard.press("End"); time.sleep(4)
-        for _ in range(12): page.keyboard.press("End"); time.sleep(1.2)
+        for _ in range(24):   # (launch) on until the sky is laid out
+            page.keyboard.press("End"); time.sleep(1.2)
+            if page.evaluate("!!(__press.skyRaw() && __press.skyRaw().gl && __press.skyRaw().active)"): break
         ok = page.evaluate("!!(__press.skyRaw() && __press.skyRaw().gl && __press.skyRaw().active)")
         if not ok: print(w, "sky not reached"); page.close(); continue
         res = page.evaluate(SWEEP, .34 if w >= 600 else .42)

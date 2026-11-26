@@ -36,7 +36,7 @@ window.__fast = true;
   HTMLMediaElement.prototype.play = function () { if (!window.__fast) return play.call(this);
     const el = this; setTimeout(() => el.dispatchEvent(new Event('ended')), 180); return Promise.resolve(); }; })();"""
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required']
-asked, bad, errors = set(), [], []
+asked, bad, errors, retries = set(), [], [], []
 
 # press what plays: the sounds, the verse words, the lesson's tiles and buttons (never a link, the language switch,
 # the menu, the consent or the store badges)
@@ -132,11 +132,27 @@ def home(b, lang, w, h, shots=True, reduced=False):
             page.keyboard.press('End'); time.sleep(2)
         st = page.evaluate(SEG); sk = st['segs'].get('sky')
         if sk:   # the sky, frames along it (the review cards and their flight, for L4), to the end
-            for i, q in enumerate((2.15, 2.3, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.95, 9.9, 12.5, 15)):
+            # (launch) each review card at its reading moment: the way's f runs 0 -> 1 over SKY.draw, and card k of n is read at
+            # f = U0 + (U1 - U0) k / (n - 1) (makeStars: U0 .14, U1 .70 on wide screens; .13 and .72 on tall ones)
+            way = page.evaluate(r"(() => { const m = /draw: \[([\d.]+), ([\d.]+)\]/.exec([...document.scripts].map(s => s.textContent).join('')); return m ? [+m[1], +m[2]] : null; })()")
+            n = page.evaluate("__press.skyRaw() && __press.skyRaw().gl ? __press.skyRaw().gl.cards.length : 0")
+            U0, U1 = (.14, .70) if w / h >= 1.1 else (.13, .72)
+            marks = [(q, f'8-sky-{i:02d}-q{q}') for i, q in enumerate((2.15, 2.3, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.95, 9.9, 12.5, 15))]
+            if way and n > 1: marks += [(round(way[0] + (U0 + (U1 - U0) * k / (n - 1)) * (way[1] - way[0]), 3), f'9-card-{k + 1}-of-{n}') for k in range(n)]
+            print(tag, w, lang, 'sky: way', way, 'cards', n, flush=True)
+            for q, name in sorted(marks):
                 st = page.evaluate(SEG)
                 if 'sky' not in st['segs']: break
                 page.mouse.wheel(0, sk[0] + q * h - st['want']); time.sleep(4)
-                if shots: shot(page, w, nm(f'8-sky-{i:02d}-q{q}'))
+                if shots: shot(page, w, nm(name if name.startswith('9-') else name))
+                if name.startswith('9-'):   # the card on screen: its corners projected with the live camera
+                    k = int(name.split('-')[2]) - 1
+                    box = page.evaluate("""(k) => { const g = __press.skyRaw().gl, c = g.cards[k], T = g.T, m = c.mesh; m.updateMatrixWorld();
+                      const hw = m.geometry.parameters.width / 2, hh = m.geometry.parameters.height / 2;
+                      const p = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => new T.Vector3(x, y, 0).applyMatrix4(m.matrixWorld).project(g.cam));
+                      const xs = p.map(v => (v.x + 1) / 2 * innerWidth), ys = p.map(v => (1 - v.y) / 2 * innerHeight);
+                      return { l: Math.round(Math.min(...xs)), r: Math.round(Math.max(...xs)), t: Math.round(Math.min(...ys)), b: Math.round(Math.max(...ys)), op: +m.material.opacity.toFixed(2), vis: m.visible }; }""", k)
+                    print(tag, w, lang, name, 'card box', json.dumps(box), 'on screen' if box['l'] >= 0 and box['r'] <= w and box['t'] >= 0 and box['b'] <= h else 'PARTLY OFF', flush=True)
             for _ in range(30): page.mouse.wheel(0, h * .3); time.sleep(.15)
             time.sleep(4)
     page.close()
@@ -144,7 +160,11 @@ def home(b, lang, w, h, shots=True, reduced=False):
 def pages(b, w, h, addrs, shots_for):
     page = b.new_page(viewport={'width': w, 'height': h}); page.add_init_script(INIT); watch(page)
     for a in addrs:
-        page.goto(BASE + a, wait_until='networkidle'); time.sleep(1.2); decline(page)
+        for attempt in range(4):   # (Windows can run short of socket buffers after the long run: wait and try again)
+            try: page.goto(BASE + a, wait_until='networkidle'); break
+            except Exception as e:
+                retries.append([a, str(e)[:80]]); time.sleep(5)
+        time.sleep(1.2); decline(page)
         key = a.strip('/').replace('/', '_') or 'home'
         if a in shots_for: shot(page, w, f'p-{key}-top')
         H = page.evaluate('document.documentElement.scrollHeight')
@@ -175,7 +195,7 @@ with sync_playwright() as p:
             pages(b, w, h, [a for a in others if a in SHOT_PAGES], SHOT_PAGES); print(tag, w, 'changed pages', flush=True)
     b.close()
 srv.shutdown()
-json.dump({'asked': sorted(asked), 'bad': bad, 'errors': errors[:40]}, open(os.path.join(out, f'{tag}-requests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(tag, 'asked', len(asked), 'files under /assets/; responses >= 400:', len(bad), '; page errors:', len(errors))
+json.dump({'asked': sorted(asked), 'bad': bad, 'errors': errors[:40], 'retries': retries}, open(os.path.join(out, f'{tag}-requests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(tag, 'asked', len(asked), 'files under /assets/; responses >= 400:', len(bad), '; page errors:', len(errors), '; page loads retried:', len(retries))
 for x in bad[:20]: print('  ', x)
 for x in errors[:8]: print('  ', x)
