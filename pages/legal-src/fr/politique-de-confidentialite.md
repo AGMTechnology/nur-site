@@ -8,7 +8,7 @@ lang: fr
 # Politique de confidentialité
 
 **Nūr — apprendre le Coran, pour toute la famille**
-**Dernière mise à jour : 25 novembre 2026**
+**Dernière mise à jour : 28 novembre 2026**
 
 Ce texte français est la version de référence. La [version anglaise](../privacy-policy) en est une traduction fidèle.
 
@@ -28,9 +28,7 @@ Le reste de ce document détaille ces cinq phrases.
 
 ## 1. Qui nous sommes
 
-Nūr est édité par Ahmed Agoummadane (« nous »). Pour toute question sur cette politique, y compris une demande d’effacement de tes données, écris à **[ahmed.agoummadane@gmail.com](mailto:ahmed.agoummadane@gmail.com)**.
-
-Sur l’App Store comme sur Google Play, Nūr est publié sous ce nom.
+Nūr est édité par AGM Technology (« nous »). Pour toute question sur cette politique, y compris une demande d’effacement de tes données, écris à **[ahmed.agoummadane@gmail.com](mailto:ahmed.agoummadane@gmail.com)**.
 
 Au sens du Règlement général sur la protection des données (RGPD), dans l’Union européenne comme au Royaume-Uni, nous sommes le responsable du traitement des informations décrites ci-dessous.
 

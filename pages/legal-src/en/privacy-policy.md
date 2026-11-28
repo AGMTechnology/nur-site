@@ -7,7 +7,7 @@ permalink: /privacy-policy
 # Privacy Policy
 
 **Nūr — Qur'an learning for the whole family**
-**Last updated: 25 November 2026**
+**Last updated: 28 November 2026**
 
 The [French version](fr/politique-de-confidentialite) of this policy is the reference. This English text is a faithful copy of it.
 
@@ -34,11 +34,9 @@ The rest of this document is the detail behind those five sentences.
 
 ## 1. Who we are
 
-Nūr is made by Ahmed Agoummadane ("we", "us"). For anything in this policy,
+Nūr is made by AGM Technology ("we", "us"). For anything in this policy,
 including a request to delete your data, write to
 **[ahmed.agoummadane@gmail.com](mailto:ahmed.agoummadane@gmail.com)**.
-
-On the App Store and on Google Play alike, Nūr is published under this name.
 
 For the purposes of the UK and EU General Data Protection Regulation, we are the
 data controller for the information described below.

@@ -7,7 +7,7 @@ permalink: /terms-of-service
 # Terms of Service
 
 **Nūr — Qur'an learning for the whole family**
-**Last updated: 25 November 2026**
+**Last updated: 28 November 2026**
 
 The [French version](fr/conditions-d-utilisation) of these Terms is the reference. This English text is a faithful copy of it.
 
@@ -28,7 +28,7 @@ The [French version](fr/conditions-d-utilisation) of these Terms is the referenc
 
 ## 1. Agreement
 
-These Terms are between you and Ahmed Agoummadane ("we", "us") and govern your use
+These Terms are between you and AGM Technology ("we", "us") and govern your use
 of the Nūr mobile application. By using Nūr you accept them. If you do not
 accept them, please do not use the app.
 
