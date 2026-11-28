@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, 'option-d', 'index.html')
 PAGES = os.path.join(HERE, '..', 'pages')
 LEGAL = os.path.join(PAGES, 'legal-src')   # (v82) the site's own copy of the legal texts (the site is their home since decision 3;
-                                           # copied from nur-docs content/fr/legal-pages at t/257 16c8595, publisher Ahmed)
+                                           # copied from nur-docs content/fr/legal-pages at 400d21d, publisher AGM Technology)
 DOCLINK = {'privacy-policy': ('privacy', 'en'), '../privacy-policy': ('privacy', 'en'), 'politique-de-confidentialite': ('privacy', 'fr'),
            'fr/politique-de-confidentialite': ('privacy', 'fr'), 'terms-of-service': ('terms', 'en'), '../terms-of-service': ('terms', 'en'),
            'conditions-d-utilisation': ('terms', 'fr'), 'fr/conditions-d-utilisation': ('terms', 'fr')}

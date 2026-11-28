@@ -8,7 +8,7 @@ lang: fr
 # Conditions d’utilisation
 
 **Nūr — apprendre le Coran, pour toute la famille**
-**Dernière mise à jour : 25 novembre 2026**
+**Dernière mise à jour : 28 novembre 2026**
 
 Ce texte français est la version de référence. La [version anglaise](../terms-of-service) en est une traduction fidèle.
 
@@ -26,7 +26,7 @@ Ce texte français est la version de référence. La [version anglaise](../terms
 
 ## 1. Accord
 
-Ces Conditions sont conclues entre toi et Ahmed Agoummadane (« nous ») et régissent ton utilisation de l’application mobile Nūr. En utilisant Nūr, tu les acceptes. Si tu ne les acceptes pas, n’utilise pas l’appli.
+Ces Conditions sont conclues entre toi et AGM Technology (« nous ») et régissent ton utilisation de l’application mobile Nūr. En utilisant Nūr, tu les acceptes. Si tu ne les acceptes pas, n’utilise pas l’appli.
 
 Notre [Politique de confidentialité](politique-de-confidentialite) fait partie de ces Conditions.
 
