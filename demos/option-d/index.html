@@ -4324,7 +4324,7 @@ $$('[data-doc]').forEach(a => a.setAttribute('href', docHref(a.dataset.doc, a.da
 
 /* (v80) the stores: their listings' addresses once they are live. Until then the badges keep Apple's and Google's
    artwork untouched, a « Bientôt disponible » pill sits above them, and a tap says so */
-const STORE = { ios: '', android: '' };
+const STORE = { ios: 'https://apps.apple.com/app/n%C5%ABr-lire-et-r%C3%A9citer-le-coran/id6839282197', android: '' };
 function storeBadges() {
   const urls = [STORE.ios, STORE.android], none = !urls.some(Boolean);
   $$('.stores').forEach(st => {
