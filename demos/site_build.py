@@ -6,7 +6,7 @@ plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and the assets. Every page
 what the script would draw (the blog's cards, an article's text), translates the static words for /en/, and adds the
 head a crawler reads (title, description, canonical, hreflang, Open Graph, JSON-LD).
 Usage: python site_build.py   →   site/ (beside demos/), which publish_site.ps1 reads"""
-import html, io, json, os, re, shutil, sys, datetime
+import html, io, json, os, re, shutil, subprocess, sys, datetime
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'option-d', 'index.html')
@@ -233,6 +233,49 @@ def md(h):
     h = re.sub(r'</p>', '\n\n', h); h = re.sub(r'<[^>]+>', '', h)
     return re.sub(r'\n{3,}', '\n\n', html.unescape(h)).strip()
 
+# ---- the short links (#320): getnurapp.com/go/<code>, one per bio and per Post, made by the marketing dashboard's
+# links.py. GitHub Pages has no server, so each code is a folder with its own tiny page (served 200, so in-app browsers
+# and link previews treat it as a real page). The page shows nothing: its first script picks the visitor's target by
+# device and leaves at once (iPhone or iPad → App Store, Android → Google Play, anything else → this site with the tags).
+# It sets no cookie, stores nothing and asks nothing of any server before it leaves. While a store's switch is off in the
+# dashboard's config.json, links.py already gives that store's phones the website link. A code no page carries reaches
+# 404.html, whose first script sends any /go/ address to the home page.
+DASHBOARD = os.environ.get('NUR_DASHBOARD', r'C:\Users\ahmed\tools\nur-dashboard')
+GO_CODE = re.compile(r'[2-9b-df-hj-km-np-tv-z]{4,8}')   # links.py's alphabet (no 0 o 1 l i, no vowel); 4 today, longer if codes run out
+GO_TARGETS = (ORIGIN + '/', 'https://apps.apple.com/', 'https://play.google.com/')
+
+def go_table():
+    """{code: {token, ios, android, web}}: `links.py site` from the dashboard, or the JSON file NUR_GO_TABLE names
+    (probes). A table that cannot be read stops the build: publishing without it would break every short link."""
+    f = os.environ.get('NUR_GO_TABLE')
+    if f:
+        return json.load(io.open(f, encoding='utf-8'))
+    run = subprocess.run([sys.executable, os.path.join(DASHBOARD, 'links.py'), 'site'], capture_output=True, timeout=120)
+    if run.returncode:
+        sys.exit('site_build: the short links could not be read from ' + DASHBOARD + ' (links.py site): '
+                 + run.stderr.decode('utf-8', 'replace')[-400:])
+    return json.loads(run.stdout.decode('utf-8').strip().splitlines()[-1])
+
+GO_GUARD = ("<script>(function(){var p=location.pathname;if(!/^\\/go(\\/|$)/i.test(p))return;"   # (#320) an unknown short link
+            "var l=p.toLowerCase();location.replace(l!==p&&l.split('/')[2]?l:'/');})();</script>\n")   # → its lower case, else home
+
+def go_page(t):
+    to = json.dumps({k: t[k] for k in ('ios', 'android', 'web')}).replace('</', '<\\/')
+    return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
+            '<title>Nūr</title>\n'
+            f'<script>(function(){{var t={to},u=navigator.userAgent||"",'
+            'k=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"web";'
+            'location.replace(t[k]);})();</script>\n'
+            f'<noscript><meta http-equiv="refresh" content="0;url={esc(t["web"])}"></noscript>\n'
+            '</head>\n<body></body>\n</html>\n')
+
+GO = go_table()   # read and checked before site/ is wiped: a table that fails leaves the last build whole
+for code, t in GO.items():
+    assert GO_CODE.fullmatch(code), f'not a short code: {code!r}'
+    for k in ('ios', 'android', 'web'):
+        assert t[k].startswith(GO_TARGETS), f'/go/{code}/ would send {k} outside the stores and this site: {t[k]}'
+
 # ---- build
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
@@ -247,6 +290,14 @@ shutil.copytree(os.path.join(HERE, 'vendor'), os.path.join(OUT, 'assets', 'vendo
 io.open(os.path.join(OUT, 'CNAME'), 'w', encoding='utf-8', newline='\n').write(ORIGIN.split('//', 1)[1] + '\n')
 shutil.copyfile(os.path.join(OUT, 'index.html'), os.path.join(OUT, '404.html'))
 io.open(os.path.join(OUT, '.nojekyll'), 'w').write('')   # (v82) GitHub Pages serves the files as they are, no Jekyll pass
+
+for code, t in GO.items():   # (#320) one page per short link
+    os.makedirs(os.path.join(OUT, 'go', code))
+    io.open(os.path.join(OUT, 'go', code, 'index.html'), 'w', encoding='utf-8', newline='\n').write(go_page(t))
+p404 = os.path.join(OUT, '404.html')
+s404 = io.open(p404, encoding='utf-8').read()
+assert s404.count('<meta charset="utf-8">\n') == 1
+io.open(p404, 'w', encoding='utf-8', newline='\n').write(s404.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + GO_GUARD))
 INDEXNOW = '99f35bf5a1b32fd5ce7c79ebb44ab429'   # (v82) IndexNow (Bing and others): the key file at the root proves the site is ours; indexnow_ping.py uses it
 io.open(os.path.join(OUT, INDEXNOW + '.txt'), 'w', encoding='utf-8').write(INDEXNOW)
 
@@ -336,5 +387,6 @@ io.open(os.path.join(OUT, 'llms-full.txt'), 'w', encoding='utf-8', newline='\n')
 
 print('pages:', len(urls))
 for me, _ in urls: print('  ', me)
+print('short links:', len(GO), 'pages under /go/ (from links.py site)' if not os.environ.get('NUR_GO_TABLE') else 'pages under /go/ (from ' + os.environ['NUR_GO_TABLE'] + ')')
 tot = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
 print('site size:', round(tot / 1e6, 1), 'MB →', os.path.abspath(OUT))
