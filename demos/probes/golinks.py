@@ -45,7 +45,7 @@ ANDROID = "Mozilla/5.0 (Linux; Android 14; RMX3741) AppleWebKit/537.36 (KHTML, l
 DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 store = mode == 'on'
-APP_STORE = f"https://apps.apple.com/app/apple-store/id6839282197?pt=128701662&ct={token}&mt=8"
+APP_STORE = f"https://apps.apple.com/fr/app/apple-store/id6839282197?pt=128701662&ct={token}&mt=8"
 PLAY_START = "https://play.google.com/store/apps/details?id=com.agmtechnology.nur&referrer="
 WEB_PART = f"utm_campaign={token}"
 WEB = "https://getnurapp.com/?"   # the website link starts so, its tags after
