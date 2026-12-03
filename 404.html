@@ -4345,7 +4345,7 @@ $$('[data-doc]').forEach(a => a.setAttribute('href', docHref(a.dataset.doc, a.da
 
 /* (v80) the stores: their listings' addresses once they are live. Until then the badges keep Apple's and Google's
    artwork untouched, a « Bientôt disponible » pill sits above them, and a tap says so */
-const STORE = { ios: EN ? 'https://apps.apple.com/app/id6839282197' : 'https://apps.apple.com/fr/app/n%C5%ABr-lire-et-r%C3%A9citer-le-coran/id6839282197', android: '' };   // (2026-12-02) the French page names the French store: without a country Apple sends computers and Android to the US store
+const STORE = { ios: EN ? 'https://apps.apple.com/app/id6839282197' : 'https://apps.apple.com/fr/app/n%C5%ABr-lire-et-r%C3%A9citer-le-coran/id6839282197', android: 'https://play.google.com/store/apps/details?id=com.agmtechnology.nur' + (EN ? '' : '&hl=fr') };   // (2026-12-02) the French page names the French store: without a country Apple sends computers and Android to the US store; (2026-12-03) Google Play went public, its badge links to the listing, in French on the French page
 function storeBadges() {
   const urls = [STORE.ios, STORE.android], none = !urls.some(Boolean);
   $$('.stores').forEach(st => {
