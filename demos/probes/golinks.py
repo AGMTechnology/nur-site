@@ -1,4 +1,4 @@
-"""#320 probe: the short links getnurapp.com/go/<code>. Serves a built site the way GitHub Pages does (a folder address
+"""#320 probe: the short links sefyr.app/go/<code> (getnurapp.com/go/<code> before #507). Serves a built site the way GitHub Pages does (a folder address
 without its slash is redirected, a missing address gets 404.html with status 404), then opens short links as an iPhone,
 an iPad in desktop mode, an Android phone, a computer and a browser without script. It prints where each one was sent,
 every request that left the site before it was sent, and the cookies and storage it left.
@@ -48,7 +48,7 @@ store = mode == 'on'
 APP_STORE = f"https://apps.apple.com/fr/app/apple-store/id6839282197?pt=128701662&ct={token}&mt=8"
 PLAY_START = "https://play.google.com/store/apps/details?id=com.agmtechnology.nur&referrer="
 WEB_PART = f"utm_campaign={token}"
-WEB = "https://getnurapp.com/?"   # the website link starts so, its tags after
+WEB = "https://sefyr.app/?"   # the website link starts so, its tags after
 fails = []
 
 def visit(label, path, ua, touch_points=None, js=True):

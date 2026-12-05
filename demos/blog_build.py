@@ -9,7 +9,7 @@ PAGE = os.path.join(HERE, 'option-d', 'index.html')
 
 # newest first: the research's rank (SEO-BLOG-KEYWORDS-257 §4); the first three lead the blog
 ORDER = ['apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
-# pictures: Nūr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
+# pictures: Sefyr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
 # Arabic covers are copied from the app's data (quran-text.json 78:1, surah-meta.json 105)
 LOOK = {
   'apprendre-sourate': {'img': 'kawthar-p2', 'pos': '50% 50%', 'alt': {'fr': 'Des hommes assis ensemble sous un toit de palmes, à l’ombre.', 'en': 'Men sitting together in the shade of a palm-leaf roof.'}},

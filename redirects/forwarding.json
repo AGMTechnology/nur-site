@@ -1,0 +1,13 @@
+{
+  "about": "How the old domains answer from the Switch day (#507): each old host sends every address to the same path on sefyr.app with a permanent redirect. The recommended host is Squarespace domain forwarding, the registrar of both old domains (HOSTING-PROPOSAL.md in the lane notes). demos/switch_check.py applies these rules to every old address in map.json and checks each result is a page of the built site; with --live it checks the hosts really answer so.",
+  "host": "Squarespace domain forwarding",
+  "status": 301,
+  "path": "kept",
+  "query": "dropped: measured on getnurapp.fr on 2026-12-05 (?utm_source=x is not carried). The short links keep their code in the path, so they lose nothing.",
+  "rules": {
+    "getnurapp.com": "https://sefyr.app",
+    "www.getnurapp.com": "https://sefyr.app",
+    "getnurapp.fr": "https://sefyr.app",
+    "www.getnurapp.fr": "https://sefyr.app"
+  }
+}

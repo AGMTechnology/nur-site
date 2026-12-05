@@ -12,7 +12,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 class S(socketserver.TCPServer): allow_reuse_address = True
 srv = S(('127.0.0.1', port), functools.partial(Q, directory=folder)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f'http://127.0.0.1:{port}'
-ORIGIN = 'https://getnurapp.com'
+ORIGIN = 'https://sefyr.app'   # (#507)
 get = lambda p: urllib.request.urlopen(BASE + p, timeout=20)
 def text(p): r = get(p); return r.status, r.read().decode('utf-8')
 

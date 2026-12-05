@@ -81,17 +81,17 @@ for f in ('about', 'legal'):
 site = json.load(io.open(os.path.join(PAGES, 'privacy-site.json'), encoding='utf-8'))
 SRC = {'privacy': {'fr': ('fr/politique-de-confidentialite.md', 'confidentialite'), 'en': ('en/privacy-policy.md', 'privacy')},
        'terms': {'fr': ('fr/conditions-d-utilisation.md', 'conditions'), 'en': ('en/terms-of-service.md', 'terms')}}
-DESC = {'privacy': {'fr': 'Nūr fonctionne sans compte, tes enregistrements ne quittent pas ton téléphone et tu peux tout effacer. Ce que Nūr traite, en détail, et tes droits.',
-                    'en': 'Nūr works without an account, your recordings never leave your phone, and you can delete everything. What Nūr handles, in detail, and your rights.'},
-        'terms': {'fr': 'Les conditions d’utilisation de l’appli Nūr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.',
-                  'en': 'The terms of use of the Nūr app: the account, the subscription, your recordings, and what each side agrees to do.'}}
+DESC = {'privacy': {'fr': 'Sefyr fonctionne sans compte, tes enregistrements ne quittent pas ton téléphone et tu peux tout effacer. Ce que Sefyr traite, en détail, et tes droits.',
+                    'en': 'Sefyr works without an account, your recordings never leave your phone, and you can delete everything. What Sefyr handles, in detail, and your rights.'},
+        'terms': {'fr': 'Les conditions d’utilisation de l’appli Sefyr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.',
+                  'en': 'The terms of use of the Sefyr app: the account, the subscription, your recordings, and what each side agrees to do.'}}
 for d in ('privacy', 'terms'):
     e = {'id': d}
     for lang in ('fr', 'en'):
         path, slug = SRC[d][lang]
         title, meta, body = md(os.path.join(LEGAL, path))
         if d == 'privacy': body += site[lang]
-        e[lang] = {'slug': slug, 'title': title, 'metaTitle': f'{title} · Nūr', 'metaDesc': DESC[d][lang], 'meta': meta, 'body': body}
+        e[lang] = {'slug': slug, 'title': title, 'metaTitle': f'{title} · Sefyr', 'metaDesc': DESC[d][lang], 'meta': meta, 'body': body}
     docs.append(e)
 for e in docs:
     for lang in ('fr', 'en'):
