@@ -1,4 +1,4 @@
-# Nūr's website: every page is public. Search engines and AI assistants are welcome to read it.
+# Sefyr's website: every page is public. Search engines and AI assistants are welcome to read it.
 User-agent: *
 Allow: /
 
@@ -15,4 +15,4 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://getnurapp.com/sitemap.xml
+Sitemap: https://sefyr.app/sitemap.xml

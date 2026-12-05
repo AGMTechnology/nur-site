@@ -1,26 +1,26 @@
-# Nūr: the About page and the blog, in full
+# Sefyr: the About page and the blog, in full
 
-> Nūr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day.
+> Sefyr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day.
 
 
 ---
 
-# About Nūr
+# About Sefyr
 
-URL: https://getnurapp.com/en/about/
+URL: https://sefyr.app/en/about/
 Language: en
 
-Nūr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day. Here’s what you need to know, in ten questions.
+Sefyr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day. Here’s what you need to know, in ten questions.
 
-## What is Nūr?
+## What is Sefyr?
 
-Nūr is an app for iPhone and Android. It teaches you to read the Quran from the very first letter, then to memorise it, one surah at a time. It also tells you the stories of the prophets and companions, and helps you put everyday good manners into practice.
+Sefyr is an app for iPhone and Android. It teaches you to read the Quran from the very first letter, then to memorise it, one surah at a time. It also tells you the stories of the prophets and companions, and helps you put everyday good manners into practice.
 
 ## Do I need to read Arabic already?
 
-No. Nūr starts at the first letter: the letters, then joined letters, the vowel marks, and finally the page of the Quran. If you can already read, you start straight with memorising.
+No. Sefyr starts at the first letter: the letters, then joined letters, the vowel marks, and finally the page of the Quran. If you can already read, you start straight with memorising.
 
-## How does Nūr help me memorise?
+## How does Sefyr help me memorise?
 
 You hear each passage recited by Shaykh Maḥmūd Khalīl al-Ḥuṣarī, read it along with him, then on your own, and recite it from memory. Your phone listens to your recitation and checks every word. Each day, a revision brings back what you’ve learned, so it stays with you.
 
@@ -30,48 +30,48 @@ The path runs from al-Fātiḥah through Juzʾ ʿAmma, then on until it covers t
 
 From the Quran and from authenticated reports. Each story is told aloud, on large illustrated pages.
 
-## Who is Nūr for?
+## Who is Sefyr for?
 
-Nūr is made for teenagers and adults who want to learn Islam through the Quran: someone who can’t read a letter yet, someone who reads and wants to memorise, and someone who wants the stories and the manners. Several people in one household can learn with a single account.
+Sefyr is made for teenagers and adults who want to learn Islam through the Quran: someone who can’t read a letter yet, someone who reads and wants to memorise, and someone who wants the stories and the manners. Several people in one household can learn with a single account.
 
-## How much does Nūr cost?
+## How much does Sefyr cost?
 
-Nūr works by subscription. You choose a yearly or a monthly plan. Your first subscription starts with a 7-day free trial. The price is shown on the App Store and Google Play, for your country.
+Sefyr works by subscription. You choose a yearly or a monthly plan. Your first subscription starts with a 7-day free trial. The price is shown on the App Store and Google Play, for your country.
 
-## Which languages does Nūr speak?
+## Which languages does Sefyr speak?
 
 French and English. The Quran is in Arabic, with its complete text.
 
-## What data does Nūr keep?
+## What data does Sefyr keep?
 
-Nūr works without an account. Without one, we hold nothing about you. Recordings of your voice never leave your phone. There are no ads and no advertising ID, and you can delete everything from inside the app. The details are in the privacy policy.
+Sefyr works without an account. Without one, we hold nothing about you. Recordings of your voice never leave your phone. There are no ads and no advertising ID, and you can delete everything from inside the app. The details are in the privacy policy.
 
-## Who makes Nūr?
+## Who makes Sefyr?
 
-Nūr is created and published by Ahmed Agoummadane. The legal notice has the details.
+Sefyr is created and published by Ahmed Agoummadane. For any question, write to ahmed.agoummadane@gmail.com. The legal notice has the details.
 
-## Where can I get Nūr?
+## Where can I get Sefyr?
 
 On the App Store and Google Play.
 
 ---
 
-# À propos de Nūr
+# À propos de Sefyr
 
-URL: https://getnurapp.com/a-propos/
+URL: https://sefyr.app/a-propos/
 Language: fr
 
-Nūr t’apprend l’islam à partir du Coran : le lire, le mémoriser, écouter ses histoires et pratiquer les bonnes manières au quotidien. Voici l’essentiel, en dix questions.
+Sefyr t’apprend l’islam à partir du Coran : le lire, le mémoriser, écouter ses histoires et pratiquer les bonnes manières au quotidien. Voici l’essentiel, en dix questions.
 
-## Qu’est-ce que Nūr ?
+## Qu’est-ce que Sefyr ?
 
-Nūr est une appli pour iPhone et Android. Elle t’apprend à lire le Coran depuis la première lettre, puis à le mémoriser, sourate après sourate. Elle te raconte aussi les histoires des prophètes et des compagnons, et te fait pratiquer les bonnes manières du quotidien.
+Sefyr est une appli pour iPhone et Android. Elle t’apprend à lire le Coran depuis la première lettre, puis à le mémoriser, sourate après sourate. Elle te raconte aussi les histoires des prophètes et des compagnons, et te fait pratiquer les bonnes manières du quotidien.
 
 ## Faut-il déjà savoir lire l’arabe ?
 
-Non. Nūr commence à la première lettre : les lettres, puis les lettres liées, les signes, et enfin la page du Coran. Si tu lis déjà, tu commences directement par la mémorisation.
+Non. Sefyr commence à la première lettre : les lettres, puis les lettres liées, les signes, et enfin la page du Coran. Si tu lis déjà, tu commences directement par la mémorisation.
 
-## Comment Nūr aide-t-il à mémoriser ?
+## Comment Sefyr aide-t-il à mémoriser ?
 
 Tu écoutes chaque passage récité par cheikh Maḥmūd Khalīl al-Ḥuṣarī, tu le lis avec lui, puis seul, et tu le récites de mémoire. Ton téléphone écoute ta récitation et vérifie chaque mot. Chaque jour, une révision fait revenir ce que tu as appris, pour que tu le gardes.
 
@@ -81,27 +81,27 @@ Le parcours va d’al-Fātiḥa à Juzʾ ʿAmma, puis continue jusqu’à couvri
 
 Du Coran et de récits authentifiés. Chaque histoire est racontée à voix haute, sur de grandes pages illustrées.
 
-## Pour qui est Nūr ?
+## Pour qui est Sefyr ?
 
-Nūr s’adresse aux adolescents et aux adultes qui veulent apprendre l’islam à partir du Coran : à celui qui ne lit pas encore une lettre, à celui qui lit et veut mémoriser, et à celui qui veut les histoires et les bonnes manières. Plusieurs personnes d’un même foyer peuvent apprendre avec un seul compte.
+Sefyr s’adresse aux adolescents et aux adultes qui veulent apprendre l’islam à partir du Coran : à celui qui ne lit pas encore une lettre, à celui qui lit et veut mémoriser, et à celui qui veut les histoires et les bonnes manières. Plusieurs personnes d’un même foyer peuvent apprendre avec un seul compte.
 
-## Combien coûte Nūr ?
+## Combien coûte Sefyr ?
 
-Nūr fonctionne par abonnement. Tu choisis un abonnement annuel ou mensuel. Ton premier abonnement commence par 7 jours d’essai gratuits. Le prix s’affiche dans l’App Store et sur Google Play, selon ton pays.
+Sefyr fonctionne par abonnement. Tu choisis un abonnement annuel ou mensuel. Ton premier abonnement commence par 7 jours d’essai gratuits. Le prix s’affiche dans l’App Store et sur Google Play, selon ton pays.
 
 ## Dans quelles langues ?
 
 En français et en anglais. Le Coran est en arabe, avec son texte complet.
 
-## Quelles données Nūr garde-t-il ?
+## Quelles données Sefyr garde-t-il ?
 
-Nūr fonctionne sans compte. Sans compte, nous ne détenons rien sur toi. Les enregistrements de ta voix ne quittent jamais ton téléphone. Il n’y a ni publicité ni identifiant publicitaire, et tu peux tout effacer depuis l’appli. Le détail est dans la politique de confidentialité.
+Sefyr fonctionne sans compte. Sans compte, nous ne détenons rien sur toi. Les enregistrements de ta voix ne quittent jamais ton téléphone. Il n’y a ni publicité ni identifiant publicitaire, et tu peux tout effacer depuis l’appli. Le détail est dans la politique de confidentialité.
 
-## Qui fait Nūr ?
+## Qui fait Sefyr ?
 
-Nūr est créé et édité par Ahmed Agoummadane. Les mentions légales donnent les détails.
+Sefyr est créé et édité par Ahmed Agoummadane. Pour toute question, écris à ahmed.agoummadane@gmail.com. Les mentions légales donnent les détails.
 
-## Où télécharger Nūr ?
+## Où télécharger Sefyr ?
 
 Sur l’App Store et Google Play.
 
@@ -109,7 +109,7 @@ Sur l’App Store et Google Play.
 
 # How to Memorise a Surah Fast and Keep It
 
-URL: https://getnurapp.com/en/blog/how-to-memorize-a-surah-fast/
+URL: https://sefyr.app/en/blog/how-to-memorize-a-surah-fast/
 Language: en
 
 To learn a surah quickly, break it into short passages. Listen to each passage being recited, read it yourself, then recite it from memory. Most of the time you save comes later: revise a surah the next day and you won’t have to learn it all over again.
@@ -124,7 +124,7 @@ Can’t read Arabic yet? You can still learn a short surah by ear, by listening 
 
 ## How many verses should you learn in one session?
 
-Start with about three verses, or roughly fifty words. That’s the most common passage size in Nūr, which divides the whole Quran into 1,710 passages.
+Start with about three verses, or roughly fifty words. That’s the most common passage size in Sefyr, which divides the whole Quran into 1,710 passages.
 
 Count the words too, because verses vary a lot in length. The three verses of al-Kawthar come to ten words in total. Verse 282 of al-Baqarah has 128 words on its own.
 
@@ -169,13 +169,13 @@ Before you learn a passage, read what it means in your own language. A sentence 
 
 Stories help too. Al-Kahf tells of young men who took refuge in a cave, where Allah made them sleep for years. Al-Fīl tells of an army that came with an elephant, and of how Allah stopped it. Once you know the story, you can follow the surah as it unfolds.
 
-In Nūr, the Memorise section takes you through these four steps with al-Ḥuṣarī’s recitation, and Nūr listens to every word as you recite from memory.
+In Sefyr, the Memorise section takes you through these four steps with al-Ḥuṣarī’s recitation, and Sefyr listens to every word as you recite from memory.
 
 ---
 
 # Juz Amma Surah List in Order, and Where to Start
 
-URL: https://getnurapp.com/en/blog/juz-amma-surah-list/
+URL: https://sefyr.app/en/blog/juz-amma-surah-list/
 Language: en
 
 Juz Amma has 37 surahs. It opens with an-Naba, surah 78, and ends with an-Nās, surah 114, the last surah of the Quran. Below you'll find the full list in order, with the meaning of each name, and where to start if you want to memorise them.
@@ -238,7 +238,7 @@ The number shows where the surah sits in the Quran. The "Meaning" column transla
 | 113 | سُوْرَةُ الْفَلَقِ | Al-Falaq | The Daybreak | 5 |
 | 114 | سُوْرَةُ النَّاسِ | An-Nās | Mankind | 6 |
 
-The names use Nūr's spelling. You'll also see them written in plain letters, such as An-Nas, Al-Ikhlas or Ad-Duha.
+The names use Sefyr's spelling. You'll also see them written in plain letters, such as An-Nas, Al-Ikhlas or Ad-Duha.
 
 ## How many hizb are in Juz Amma?
 
@@ -251,7 +251,7 @@ Two. A hizb is half a juzʾ, and the Quran has 60 of them. Juz Amma covers the l
 
 Start with the shortest ones. At three or four verses, a whole surah is within easy reach.
 
-That's the order Nūr follows. Its memorisation path begins with al-Fātiḥah, the opening surah of the Quran, which isn't part of Juz Amma. After that come:
+That's the order Sefyr follows. Its memorisation path begins with al-Fātiḥah, the opening surah of the Quran, which isn't part of Juz Amma. After that come:
 
 - al-Ikhlāṣ (112), four verses. The Prophet ﷺ said it is equal to a third of the Quran (narrated by al-Bukhārī, no. 5013);
 - al-Falaq (113);
@@ -260,7 +260,7 @@ That's the order Nūr follows. Its memorisation path begins with al-Fātiḥah, 
 - al-Fīl (105);
 - al-Masad (111), an-Naṣr (110), al-Kāfirūn (109), al-Māʿūn (107), then Quraysh (106).The path then resumes at al-Humazah (104) and works backwards through the Quran, one surah at a time. It finishes Juz Amma with an-Naba (78), then continues with surah 77 and the rest of the Quran.
 
-Longer surahs are split into passages of a few verses. An-Naba, for example, is memorised in seven passages. You hear each passage recited by al-Ḥuṣarī, read along with him, then read it on your own. Next you recite it from memory, and Nūr shows you which word to repeat. Revision then brings back what you know at longer and longer intervals, so it stays with you.
+Longer surahs are split into passages of a few verses. An-Naba, for example, is memorised in seven passages. You hear each passage recited by al-Ḥuṣarī, read along with him, then read it on your own. Next you recite it from memory, and Sefyr shows you which word to repeat. Revision then brings back what you know at longer and longer intervals, so it stays with you.
 
 If you're still learning to read, you'll meet these five surahs early on, in the reading lessons: al-Fātiḥah, al-Ikhlāṣ, al-Falaq, an-Nās and al-Kawthar.
 
@@ -268,20 +268,20 @@ And if a surah is a struggle, remember what the Prophet ﷺ said: whoever recite
 
 ## The stories behind the surahs
 
-Several surahs in Juz Amma come with a story: the events around them, or what the Prophet ﷺ and his companions said about them. Nūr tells some of these stories, for you to read and listen to, in English and French. Here are a few.
+Several surahs in Juz Amma come with a story: the events around them, or what the Prophet ﷺ and his companions said about them. Sefyr tells some of these stories, for you to read and listen to, in English and French. Here are a few.
 
 - al-Fīl , "Held back, like the elephant". On the road to Makkah, the Prophet's ﷺ camel kneels and won't move. He says: "She was stopped by the One who stopped the elephant" (narrated by al-Bukhārī, no. 2731).
 - al-Masad , "The call from Ṣafā". The Prophet ﷺ climbs a hill in Makkah to warn his people.
 - Quraysh , "Winter and summer". The caravans of the Quraysh tribe, with one journey in winter and another in summer.
 - az-Zalzalah , "An atom's weight". A verse in which every deed counts, even the smallest.
 - al-Kawthar , "The river he smiled about". Anas describes the day this surah was revealed.
-- an-Nās , "Three surahs at bedtime". ʿĀʾishah describes what the Prophet ﷺ recited before he went to sleep.To get started, open the Memorise section in Nūr: al-Fātiḥah comes first, then Juz Amma in the order above.
+- an-Nās , "Three surahs at bedtime". ʿĀʾishah describes what the Prophet ﷺ recited before he went to sleep.To get started, open the Memorise section in Sefyr: al-Fātiḥah comes first, then Juz Amma in the order above.
 
 ---
 
 # Arabic Alphabet: the 28 Letters for Reading the Quran
 
-URL: https://getnurapp.com/en/blog/arabic-alphabet-28-letters/
+URL: https://sefyr.app/en/blog/arabic-alphabet-28-letters/
 Language: en
 
 The Arabic alphabet has 28 letters. It reads from right to left, and most letters join on to the next one. Below are all 28 with their names, followed by what you need to know before you read a page of the Quran.
@@ -292,7 +292,7 @@ There are 28. That's the usual count, and the one you get when you recite the al
 
 Some lists give 29 because they add the hamzah (ء). The hamzah is a catch in the throat, like the break in "uh-oh". It's written on its own or sits on an alif, a wāw or a yāʾ. Both counts describe the same script.
 
-Here are the 28 letters in alphabetical order, with their names as Nūr spells them.
+Here are the 28 letters in alphabetical order, with their names as Sefyr spells them.
 
 | No. | Letter | Name |
 |---|---|---|
@@ -356,7 +356,7 @@ Three letters also act as long vowels: alif for a long a, wāw for a long u and 
 
 - Learn each letter's name and its sound. ب is called Bā. With a fatḥah, it's pronounced ba. They're two different things, and you need both.
 - Listen before you read. Some sounds don't exist in English. ح is a breathy h, from deep in the throat. ق is a k made far back in the throat. ع is a deep sound from the middle of the throat. A written description can get you close, and your ear does the rest.
-- Start with the letters of the Basmalah. The order of the alphabet isn't the order to learn it in. Nūr starts with the ten letters of the Basmalah, the line that opens the Quran: ا ل م ه ب س ن ي ر ح . The rest follow according to how often they appear in the Quran, with each hard sound coming after its easier counterpart.
+- Start with the letters of the Basmalah. The order of the alphabet isn't the order to learn it in. Sefyr starts with the ten letters of the Basmalah, the line that opens the Quran: ا ل م ه ب س ن ي ر ح . The rest follow according to how often they appear in the Quran, with each hard sound coming after its easier counterpart.
 - Read a real word early on. Once you know alif, lām and hā, you can already spot the word ٱللَّهِ , Allah, in the Basmalah.
 - Group the letters that look alike. ج ح خ share the same body, and so do س ش . Learn them side by side, and watch where the dots go.
 - Come back to it every day, even for a few minutes. Review the letters you already know, not just the new ones.
@@ -369,15 +369,15 @@ Those three letters open Surah al-Baqarah: الٓمٓ. Every letter you read in 
 
 No. Reading the Quran means recognising the letters and marks and saying the sounds they stand for. Understanding Arabic as a language is a separate skill. Many Muslims read the Quran aloud without speaking Arabic, and turn to a translation for its meaning.
 
-Nūr teaches you to read the Quran. It doesn't teach the Arabic language. The Read section has four stages: the letters, joined letters, the marks, then the page of the Quran. While you learn the letters, you hear al-Fātiḥah recited one verse at a time by al-Ḥuṣarī. By the end, you can read al-Fātiḥah and al-Ikhlāṣ from the page of the muṣḥaf, the written copy of the Quran, without any help.
+Sefyr teaches you to read the Quran. It doesn't teach the Arabic language. The Read section has four stages: the letters, joined letters, the marks, then the page of the Quran. While you learn the letters, you hear al-Fātiḥah recited one verse at a time by al-Ḥuṣarī. By the end, you can read al-Fātiḥah and al-Ikhlāṣ from the page of the muṣḥaf, the written copy of the Quran, without any help.
 
-To begin with the first letter, open the Read section in Nūr.
+To begin with the first letter, open the Read section in Sefyr.
 
 ---
 
 # How to Read the Quran as an Adult Beginner
 
-URL: https://getnurapp.com/en/blog/how-to-read-the-quran-adult-beginner/
+URL: https://sefyr.app/en/blog/how-to-read-the-quran-adult-beginner/
 Language: en
 
 To learn to read the Quran from scratch, take it in this order: the letters, the vowels, the words, then a verse on the page. If you’ve never read a letter of Arabic, you have nothing to unlearn. Each step builds on the one before.
@@ -442,13 +442,13 @@ A short session can follow the same pattern every time. First, reread what you l
 
 Nobody can tell you how many weeks it will take before you can read the page. Everyone learns at their own pace. The day you open the page and read it by yourself, you’ll know why you started.
 
-In Nūr, the Read door goes letter by letter, until you can read al-Fātiḥah and al-Ikhlāṣ from the page of the Quran, unaided.
+In Sefyr, the Read door goes letter by letter, until you can read al-Fātiḥah and al-Ikhlāṣ from the page of the Quran, unaided.
 
 ---
 
 # How to Memorise the Quran Without Forgetting It
 
-URL: https://getnurapp.com/en/blog/how-to-memorize-the-quran-without-forgetting/
+URL: https://sefyr.app/en/blog/how-to-memorize-the-quran-without-forgetting/
 Language: en
 
 To hold on to what you’ve memorised, revise it: the next day, then at longer and longer intervals. Each day, revise before you learn anything new. Everyone forgets, and what you revise falls back into place.
@@ -495,7 +495,7 @@ It depends on your pace, and the maths is simple. The Medina muṣḥaf, a print
 - Half a page a day : about three years and four months.
 - A quarter of a page a day : about six years and seven months.These figures only count new pages. Revision-only days, busy days and breaks add to the total. They’re just calculations. Your real pace depends on your life, and a slow pace kept up every day eventually covers the whole Quran.
 
-You can also aim to learn one part before the whole. Juzʾ ʿAmma (Juz Amma), the last of the Quran’s 30 parts, contains 37 surahs, many of them short. That’s where Nūr starts, after al-Fātiḥah.
+You can also aim to learn one part before the whole. Juzʾ ʿAmma (Juz Amma), the last of the Quran’s 30 parts, contains 37 surahs, many of them short. That’s where Sefyr starts, after al-Fātiḥah.
 
 ## Memorising with only a little time each day
 
@@ -513,13 +513,13 @@ The Prophet ﷺ told people to return to the Quran regularly. He swore that it s
 
 The word he used, taʿāhadū, means coming back to something regularly to look after it. It’s practical advice. It tells you how to hold on to the Quran: come back to it a little, and often.
 
-In Nūr, the Memorise section brings back what you’ve memorised at the right time, so it stays with you.
+In Sefyr, the Memorise section brings back what you’ve memorised at the right time, so it stays with you.
 
 ---
 
 # Story of Surah Al Fil and the Year of the Elephant
 
-URL: https://getnurapp.com/en/blog/story-of-surah-al-fil/
+URL: https://sefyr.app/en/blog/story-of-surah-al-fil/
 Language: en
 
 Surah Al-Fīl, “The Elephant”, is only five verses long. It tells how Allah held back men who moved against Makkah with an elephant. This article covers what the surah says, what the Prophet Muhammad ﷺ himself said about it, and what it leaves out.
@@ -596,13 +596,13 @@ The Prophet ﷺ chose peace over a fight. That peace opened the way to the Kaʿb
 
 The surah doesn’t name the people of the elephant or their leader. It doesn’t describe the birds or the stones, and it gives no date. Many retellings give a much longer version, with a king’s name, his reasons and the details of his march. That version comes mostly from Ibn Isḥāq, an eighth-century historian who doesn’t say where he heard it. The descriptions of the birds come from men born long after the event, and they name no witness. There are other reports about the Year of the Elephant, but hadith specialists grade their chains as weak. This article leaves them out. It sticks to the five verses and to the sayings of the Prophet ﷺ that are held to be authentic.
 
-In the Nūr app, you’ll find the story of the kneeling camel in the Stories, under the title “Held back, like the elephant”.
+In the Sefyr app, you’ll find the story of the kneeling camel in the Stories, under the title “Held back, like the elephant”.
 
 ---
 
 # Story of Prophet Yusuf, as the Quran Tells It
 
-URL: https://getnurapp.com/en/blog/story-of-prophet-yusuf/
+URL: https://sefyr.app/en/blog/story-of-prophet-yusuf/
 Language: en
 
 Surah Yusuf, the twelfth chapter of the Quran, tells a single story across 111 verses: the story of the Prophet Yūsuf, known in the Bible as Joseph. Just before it begins, the Quran says to the Prophet Muhammad ﷺ: “We tell you the most beautiful of stories.”
@@ -675,13 +675,13 @@ In that moment of joy, Yūsuf mentioned the prison, but not the well. He said on
 
 The surah doesn’t name Yūsuf’s brothers or the ʿAzīz’s wife. It doesn’t give Yūsuf’s age, the colour of his shirt or how long he spent in the well. The names and details you may read elsewhere come from later accounts that can’t be traced back to any reliable witness. This article keeps to the Quran and to authentic hadiths, and so does our article on the story of Surah Al-Fīl.
 
-In the Nūr app, the Stories tell one part of this surah: the dream, the well and the shirt. You’ll find it under the title “The shirt and the wolf”.
+In the Sefyr app, the Stories tell one part of this surah: the dream, the well and the shirt. You’ll find it under the title “The shirt and the wolf”.
 
 ---
 
 # What to Say When Someone Sneezes in Islam
 
-URL: https://getnurapp.com/en/blog/what-to-say-when-someone-sneezes-in-islam/
+URL: https://sefyr.app/en/blog/what-to-say-when-someone-sneezes-in-islam/
 Language: en
 
 When someone sneezes, they say “al-ḥamdu lillāh”: praise be to Allah. You reply “Yarḥamuka-llāh”: may Allah have mercy on you. They then reply “Yahdīkumu-llāh wa yuṣliḥu bālakum”: may Allah guide you and set your affairs right.
@@ -732,13 +732,13 @@ So both reports put repeated sneezing down to a cold. For the first few sneezes,
 
 A sneeze lasts a second. These three lines turn it into thanks to Allah, followed by two good wishes between two people. They’re part of the sunnah, the example the Prophet ﷺ set in everyday life.
 
-In Nūr, you learn “Yarḥamuka-llāh” in the Good manners door, along with the other sunnah phrases.
+In Sefyr, you learn “Yarḥamuka-llāh” in the Good manners door, along with the other sunnah phrases.
 
 ---
 
 # Comment apprendre une sourate rapidement et la garder
 
-URL: https://getnurapp.com/blog/comment-apprendre-une-sourate-rapidement/
+URL: https://sefyr.app/blog/comment-apprendre-une-sourate-rapidement/
 Language: fr
 
 Pour apprendre une sourate vite, découpe-la en passages courts. Écoute chaque passage récité, lis-le, puis récite-le de mémoire. Le temps gagné se joue surtout les jours suivants : une sourate qui revient le lendemain n’est plus à réapprendre.
@@ -753,7 +753,7 @@ Tu ne lis pas encore l’arabe ? Une sourate courte s’apprend aussi à l’or
 
 ## Combien de versets apprendre par séance ?
 
-Commence par trois versets environ, autour de cinquante mots. C’est la taille que Nūr donne le plus souvent aux 1 710 passages qui découpent le Coran entier.
+Commence par trois versets environ, autour de cinquante mots. C’est la taille que Sefyr donne le plus souvent aux 1 710 passages qui découpent le Coran entier.
 
 Compte aussi les mots, car les versets n’ont pas tous la même longueur. Les trois versets d’al-Kawthar font dix mots en tout. Le verset 282 de la sourate al-Baqara en compte 128 à lui seul.
 
@@ -798,13 +798,13 @@ Avant d’apprendre un passage, lis son sens dans ta langue. Une ou deux phrases
 
 Les histoires aident aussi. Al-Kahf raconte des jeunes gens réfugiés dans une grotte, qu’Allah fait dormir pendant des années. Al-Fīl parle d’une armée venue avec un éléphant, qu’Allah a arrêtée. Quand tu connais l’histoire, tu suis la sourate comme un récit.
 
-Dans Nūr, la partie Mémoriser suit ces quatre étapes avec la récitation d’al-Ḥuṣarī, et Nūr écoute chaque mot quand tu récites de mémoire.
+Dans Sefyr, la partie Mémoriser suit ces quatre étapes avec la récitation d’al-Ḥuṣarī, et Sefyr écoute chaque mot quand tu récites de mémoire.
 
 ---
 
 # Juz Amma : la liste des 37 sourates, dans l’ordre
 
-URL: https://getnurapp.com/blog/juz-amma-liste-des-sourates/
+URL: https://sefyr.app/blog/juz-amma-liste-des-sourates/
 Language: fr
 
 Juz Amma compte 37 sourates : la première est an-Naba, la sourate 78, et la dernière an-Nās, la sourate 114, qui clôt le Coran. Voici la liste complète dans l’ordre, avec le sens de chaque nom, puis par laquelle commencer pour les mémoriser.
@@ -867,7 +867,7 @@ Le numéro est la place de la sourate dans le Coran. La colonne « Sens du nom�
 | 113 | سُوْرَةُ الْفَلَقِ | Al-Falaq | L’Aube naissante | 5 |
 | 114 | سُوْرَةُ النَّاسِ | An-Nās | Les Hommes | 6 |
 
-Les noms suivent l’orthographe de Nūr. Tu les trouveras aussi écrits sans signes, comme An-Nas, Al-Ikhlas ou Ad-Duha.
+Les noms suivent l’orthographe de Sefyr. Tu les trouveras aussi écrits sans signes, comme An-Nas, Al-Ikhlas ou Ad-Duha.
 
 ## Combien de hizb fait Juz Amma ?
 
@@ -880,7 +880,7 @@ Deux. Un hizb est une moitié de juzʾ, et le Coran en compte 60. Juz Amma porte
 
 Commence par les plus courtes. Avec trois ou quatre versets, une sourate entière est à ta portée.
 
-C’est l’ordre que suit Nūr. Son parcours de mémorisation s’ouvre sur al-Fātiḥa, la première sourate du Coran, qui ne fait pas partie de Juz Amma. Viennent ensuite :
+C’est l’ordre que suit Sefyr. Son parcours de mémorisation s’ouvre sur al-Fātiḥa, la première sourate du Coran, qui ne fait pas partie de Juz Amma. Viennent ensuite :
 
 - al-Ikhlāṣ (112), quatre versets. Le Prophète ﷺ a dit qu’elle équivaut au tiers du Coran (rapporté par al-Bukhārī, n° 5013) ;
 - al-Falaq (113) ;
@@ -889,7 +889,7 @@ C’est l’ordre que suit Nūr. Son parcours de mémorisation s’ouvre sur al-
 - al-Fīl (105) ;
 - al-Masad (111), an-Naṣr (110), al-Kāfirūn (109), al-Māʿūn (107), puis Quraysh (106).Le parcours reprend ensuite à al-Humazah (104) et remonte le Coran, une sourate après l’autre. Il termine Juz Amma sur an-Naba (78), puis continue avec la sourate 77 et la suite du Coran.
 
-Les sourates longues sont coupées en passages de quelques versets. An-Naba, par exemple, se mémorise en sept passages. Chaque passage, tu l’écoutes récité par al-Ḥuṣarī, tu le lis avec lui, puis tu le lis seul. Ensuite tu le récites de mémoire, et Nūr te montre quel mot redire. Une révision fait revenir ce que tu sais, à intervalles de plus en plus longs, pour que tu le gardes.
+Les sourates longues sont coupées en passages de quelques versets. An-Naba, par exemple, se mémorise en sept passages. Chaque passage, tu l’écoutes récité par al-Ḥuṣarī, tu le lis avec lui, puis tu le lis seul. Ensuite tu le récites de mémoire, et Sefyr te montre quel mot redire. Une révision fait revenir ce que tu sais, à intervalles de plus en plus longs, pour que tu le gardes.
 
 Si tu apprends encore à lire, tu rencontres déjà ces cinq sourates pendant les leçons de lecture : al-Fātiḥa, al-Ikhlāṣ, al-Falaq, an-Nās et al-Kawthar.
 
@@ -897,20 +897,20 @@ Et si une sourate te résiste, souviens-toi de ce qu’a dit le Prophète ﷺ :
 
 ## Les histoires derrière ses sourates
 
-Plusieurs sourates de Juz Amma ont une histoire : ce qui s’est passé autour d’elles, ou ce que le Prophète ﷺ et ses compagnons en ont dit. Nūr en raconte une partie, à lire et à écouter, en français et en anglais. En voici quelques-unes.
+Plusieurs sourates de Juz Amma ont une histoire : ce qui s’est passé autour d’elles, ou ce que le Prophète ﷺ et ses compagnons en ont dit. Sefyr en raconte une partie, à lire et à écouter, en français et en anglais. En voici quelques-unes.
 
 - al-Fīl , « Retenue, comme l’éléphant ». Sur la route de La Mecque, la chamelle du Prophète ﷺ s’agenouille et ne bouge plus. Il dit : « Celui qui a retenu l’éléphant l’a retenue » (rapporté par al-Bukhārī, n° 2731).
 - al-Masad , « L’appel depuis Safa ». Le Prophète ﷺ monte sur une colline de La Mecque pour avertir les siens.
 - Quraysh , « L’hiver et l’été ». Les caravanes de la tribu de Quraych, un voyage l’hiver, un autre l’été.
 - az-Zalzalah , « Le poids d’un atome ». Un verset où chaque acte compte, même le plus léger.
 - al-Kawthar , « Le fleuve qui l’a fait sourire ». Anas raconte le jour où cette sourate a été révélée.
-- an-Nās , « Trois sourates au coucher ». Aïcha raconte ce que le Prophète ﷺ récitait avant de dormir.Pour commencer, ouvre la partie Mémoriser de Nūr : al-Fātiḥa d’abord, puis Juz Amma dans cet ordre.
+- an-Nās , « Trois sourates au coucher ». Aïcha raconte ce que le Prophète ﷺ récitait avant de dormir.Pour commencer, ouvre la partie Mémoriser de Sefyr : al-Fātiḥa d’abord, puis Juz Amma dans cet ordre.
 
 ---
 
 # Alphabet arabe : les 28 lettres pour lire le Coran
 
-URL: https://getnurapp.com/blog/alphabet-arabe-28-lettres/
+URL: https://sefyr.app/blog/alphabet-arabe-28-lettres/
 Language: fr
 
 L’alphabet arabe compte 28 lettres. Il se lit de droite à gauche, et la plupart des lettres se lient à celle qui suit. Voici les 28 avec leur nom, puis ce qu’il faut savoir pour lire ensuite la page du Coran.
@@ -921,7 +921,7 @@ L’alphabet arabe compte 28 lettres. Il se lit de droite à gauche, et la plupa
 
 Certaines listes en donnent 29, parce qu’elles ajoutent la hamza (ء). La hamza est un arrêt net dans la gorge, comme au milieu de « oh-oh ». Elle s’écrit seule, ou portée par un alif, un wāw ou un yāʾ. Les deux façons de compter décrivent la même écriture.
 
-Voici les 28 lettres dans l’ordre de l’alphabet, avec leur nom tel que Nūr l’écrit.
+Voici les 28 lettres dans l’ordre de l’alphabet, avec leur nom tel que Sefyr l’écrit.
 
 | N° | Lettre | Nom |
 |---|---|---|
@@ -985,7 +985,7 @@ Trois lettres servent aussi de voyelles longues : l’alif pour un a long, le w
 
 - Apprends chaque lettre par son nom et par son son. Le nom de ب est Bā. Son son, avec une fatḥa, est ba. Ce sont deux choses différentes, et tu as besoin des deux.
 - Écoute avant de lire. Certains sons n’existent pas en français. ح est un h soufflé, du fond de la gorge. ق est un k pris tout au fond de la gorge. ع est un son profond, venu du milieu de la gorge. Une comparaison écrite t’en approche, et ton oreille fait le reste.
-- Commence par les lettres de la Basmala. L’ordre de l’alphabet n’est pas un ordre d’apprentissage. Nūr commence par les dix lettres de la Basmala, la phrase qui ouvre le Coran : ا ل م ه ب س ن ي ر ح . Les autres suivent selon leur fréquence dans le Coran, chaque son difficile après son voisin plus facile.
+- Commence par les lettres de la Basmala. L’ordre de l’alphabet n’est pas un ordre d’apprentissage. Sefyr commence par les dix lettres de la Basmala, la phrase qui ouvre le Coran : ا ل م ه ب س ن ي ر ح . Les autres suivent selon leur fréquence dans le Coran, chaque son difficile après son voisin plus facile.
 - Lis un vrai mot très tôt. Avec l’alif, le lām et le hā, tu peux déjà repérer le mot ٱللَّهِ , Allah, dans la Basmala.
 - Range ensemble les lettres qui se ressemblent. ج ح خ ont le même corps, س ش aussi. Apprends-les côte à côte, et regarde où sont les points.
 - Reviens chaque jour, même peu de temps. Revois les lettres déjà apprises, pas seulement les nouvelles.
@@ -998,15 +998,15 @@ Ces trois lettres ouvrent la sourate al-Baqara : الٓمٓ. Chaque lettre que 
 
 Non. Lire le Coran, c’est reconnaître les lettres et les signes, et dire les sons qu’ils notent. Comprendre la langue arabe est un autre apprentissage. Beaucoup de musulmans lisent le Coran à voix haute sans parler arabe, et en lisent le sens dans une traduction.
 
-Nūr t’apprend à lire le Coran. Il ne t’apprend pas la langue arabe. La partie Lire avance en quatre étapes : les lettres, les lettres liées, les signes, puis la page du Coran. Pendant que tu apprends les lettres, tu entends al-Fātiḥa, un verset à la fois, récité par al-Ḥuṣarī. À la fin, tu lis al-Fātiḥa et al-Ikhlāṣ sur la page même du Mouṣḥaf, le livre du Coran, sans aide.
+Sefyr t’apprend à lire le Coran. Il ne t’apprend pas la langue arabe. La partie Lire avance en quatre étapes : les lettres, les lettres liées, les signes, puis la page du Coran. Pendant que tu apprends les lettres, tu entends al-Fātiḥa, un verset à la fois, récité par al-Ḥuṣarī. À la fin, tu lis al-Fātiḥa et al-Ikhlāṣ sur la page même du Mouṣḥaf, le livre du Coran, sans aide.
 
-Pour commencer par la première lettre, ouvre la partie Lire de Nūr.
+Pour commencer par la première lettre, ouvre la partie Lire de Sefyr.
 
 ---
 
 # Lire le Coran pour débutant : par où commencer
 
-URL: https://getnurapp.com/blog/lire-le-coran-debutant/
+URL: https://sefyr.app/blog/lire-le-coran-debutant/
 Language: fr
 
 Pour lire le Coran quand tu pars de rien, avance dans cet ordre : les lettres, les voyelles, les mots, puis un verset sur la page. Tu n’as jamais lu une lettre d’arabe ? Tu n’as rien à désapprendre, et chaque étape s’appuie sur la précédente.
@@ -1071,13 +1071,13 @@ Une séance courte peut suivre toujours le même ordre. Relis d’abord ce que t
 
 Personne ne peut te dire en combien de semaines tu liras la page. Chacun avance à son pas. Le jour où tu ouvres la page et que tu la lis seul, tu sauras pourquoi tu as commencé.
 
-Dans Nūr, la porte Lire te fait avancer lettre par lettre, jusqu’à lire al-Fātiḥa et al-Ikhlāṣ sur la page du Coran, sans aide.
+Dans Sefyr, la porte Lire te fait avancer lettre par lettre, jusqu’à lire al-Fātiḥa et al-Ikhlāṣ sur la page du Coran, sans aide.
 
 ---
 
 # Comment mémoriser le Coran sans l’oublier
 
-URL: https://getnurapp.com/blog/comment-memoriser-le-coran-sans-oublier/
+URL: https://sefyr.app/blog/comment-memoriser-le-coran-sans-oublier/
 Language: fr
 
 Pour garder ce que tu as mémorisé, fais-le revenir : le lendemain, puis à intervalles de plus en plus longs. Chaque jour, la révision passe avant le nouveau passage. Oublier arrive à tout le monde, et ce qui revient se remet en place.
@@ -1124,7 +1124,7 @@ Cela dépend de ton rythme, et le calcul est simple. Le Mouṣḥaf de Médine, 
 - Une demi-page par jour : environ trois ans et quatre mois.
 - Un quart de page par jour : environ six ans et sept mois.Ces chiffres comptent seulement les pages nouvelles. Les jours de révision seule, les jours chargés et les pauses s’y ajoutent. Ce sont des calculs. Ton vrai rythme dépend de ta vie, et un rythme lent tenu chaque jour finit par couvrir le Coran entier.
 
-Tu peux aussi viser une partie avant le tout. Djouzʾ ʿAmma (Juz Amma), la dernière des 30 parties du Coran, rassemble 37 sourates, souvent courtes. C’est par elle que Nūr commence, après al-Fātiḥa.
+Tu peux aussi viser une partie avant le tout. Djouzʾ ʿAmma (Juz Amma), la dernière des 30 parties du Coran, rassemble 37 sourates, souvent courtes. C’est par elle que Sefyr commence, après al-Fātiḥa.
 
 ## Mémoriser avec peu de temps chaque jour
 
@@ -1142,13 +1142,13 @@ Le Prophète ﷺ a demandé de revenir régulièrement au Coran. Il a juré que 
 
 Le mot qu’il emploie, taʿāhadoū, veut dire revenir à quelque chose avec régularité pour en prendre soin. C’est un conseil pratique. Il dit comment le Coran se garde : en y revenant, un peu, souvent.
 
-Dans Nūr, la partie Mémoriser fait revenir ce que tu sais le jour venu, pour que tu le gardes.
+Dans Sefyr, la partie Mémoriser fait revenir ce que tu sais le jour venu, pour que tu le gardes.
 
 ---
 
 # Histoire de la sourate Al Fil : ce que dit le Coran
 
-URL: https://getnurapp.com/blog/histoire-sourate-al-fil/
+URL: https://sefyr.app/blog/histoire-sourate-al-fil/
 Language: fr
 
 La sourate al-Fīl, « l’Éléphant », tient en cinq versets. Elle rappelle comment Allah a retenu des hommes venus contre La Mecque avec un éléphant. Voici ce qu’elle dit, ce que le Prophète Muhammad ﷺ en a dit lui-même, et ce qu’elle ne dit pas.
@@ -1225,13 +1225,13 @@ Le Prophète ﷺ a choisi la paix plutôt que le combat. Et cette paix a ouvert 
 
 La sourate ne nomme ni les gens de l’éléphant ni leur chef. Elle ne décrit ni les oiseaux ni les pierres, et elle ne donne aucune date. Beaucoup de pages racontent une version longue, avec le nom d’un roi, ses raisons et le détail de sa marche. Cette version vient surtout d’Ibn Isḥāq, un historien du VIIIe siècle, qui ne dit pas de qui il la tient. Les descriptions des oiseaux viennent d’hommes nés bien après l’événement, qui ne nomment aucun témoin. D’autres récits existent sur l’année de l’éléphant, mais des spécialistes du hadith jugent leur chaîne faible. Cet article les laisse de côté. Il s’en tient aux cinq versets et aux paroles du Prophète ﷺ jugées authentiques.
 
-Dans l’appli Nūr, l’histoire de la chamelle qui rappelle l’éléphant s’écoute dans les Histoires, sous le titre « Retenue, comme l’éléphant ».
+Dans l’appli Sefyr, l’histoire de la chamelle qui rappelle l’éléphant s’écoute dans les Histoires, sous le titre « Retenue, comme l’éléphant ».
 
 ---
 
 # Histoire du prophète Youssouf, d’après le Coran
 
-URL: https://getnurapp.com/blog/histoire-prophete-youssouf/
+URL: https://sefyr.app/blog/histoire-prophete-youssouf/
 Language: fr
 
 La sourate Youssouf, le douzième chapitre du Coran, raconte une seule histoire en 111 versets. C’est celle du prophète Youssouf, Yūsuf en arabe, que la Bible appelle Joseph. Juste avant de la raconter, le Coran dit au Prophète Muhammad ﷺ : « Nous te racontons le plus beau des récits. »
@@ -1304,13 +1304,13 @@ Dans cette joie, Youssouf parle de la prison, mais pas du puits. Il dit seulemen
 
 La sourate ne nomme ni les frères de Youssouf ni la femme du ʿAzīz. Elle ne dit ni l’âge de Youssouf, ni la couleur de sa chemise, ni combien de temps il est resté dans le puits. Les noms et les détails qu’on lit ailleurs viennent de récits plus tardifs, qui ne remontent à aucun témoin sûr. Cet article s’en tient au Coran et aux hadiths authentiques, comme l’histoire de la sourate al-Fīl.
 
-Dans l’appli Nūr, les Histoires racontent une partie de cette sourate, le rêve, le puits et la chemise, sous le titre « La chemise et le loup ».
+Dans l’appli Sefyr, les Histoires racontent une partie de cette sourate, le rêve, le puits et la chemise, sous le titre « La chemise et le loup ».
 
 ---
 
 # Que dire quand quelqu’un éternue en islam
 
-URL: https://getnurapp.com/blog/que-dire-quand-quelqu-un-eternue-islam/
+URL: https://sefyr.app/blog/que-dire-quand-quelqu-un-eternue-islam/
 Language: fr
 
 Celui qui éternue dit « al-ḥamdou lillāh » : la louange est à Allah. Tu lui réponds « Yarḥamouka-llāh » : qu’Allah te fasse miséricorde. Il te répond à son tour « Yahdīkoumou-llāh wa youṣliḥou bālakoum » : qu’Allah te guide et qu’Il améliore ta situation.
@@ -1361,4 +1361,4 @@ Les deux récits voient donc un rhume quand les éternuements s’enchaînent. A
 
 Un éternuement dure une seconde. Avec ces trois phrases, il devient un remerciement à Allah, puis deux vœux échangés entre deux personnes. Ces mots font partie de la sunna, l’exemple du Prophète ﷺ dans la vie de tous les jours.
 
-Dans Nūr, tu apprends « Yarḥamouka-llāh » dans la porte Bonnes manières, avec les autres paroles de la sunna.
+Dans Sefyr, tu apprends « Yarḥamouka-llāh » dans la porte Bonnes manières, avec les autres paroles de la sunna.
