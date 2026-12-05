@@ -1,4 +1,4 @@
-"""Build Nūr's website as static files that search engines and AI assistants can read (v75, Ahmed 2026-11-09).
+"""Build Sefyr's website as static files that search engines and AI assistants can read (v75, Ahmed 2026-11-09).
 One HTML file per page at a real address, its words already in the HTML, French and English:
   /  /blog/  /blog/<slug>/   and   /en/  /en/blog/  /en/blog/<slug>/
 plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and the assets. Every page is the validated demo itself
@@ -11,7 +11,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'option-d', 'index.html')
 OUT = os.path.join(HERE, '..', 'site')
-ORIGIN = 'https://getnurapp.com'   # Ahmed, 2026-11-09: the main domain; getnurapp.fr redirects here
+ORIGIN = 'https://sefyr.app'   # (#507) the Brand name's domain from the Switch day; getnurapp.com and getnurapp.fr redirect here, page by page (redirects/)
 TODAY = datetime.date.today().isoformat()
 GO_LIVE = '2026-11-10'   # (v82) the day the site goes live, 'YYYY-MM-DD': every article's datePublished (Ahmed validated all eight, 2026-11-10)
 
@@ -28,12 +28,12 @@ EN_HTML = json.loads(between(src, 'const EN_HTML = ', ';\n'))
 ARTICLES = json.loads(between(src, '/*ARTICLES*/', '/*/ARTICLES*/'))
 DOCS = json.loads(between(src, '/*DOCS*/', '/*/DOCS*/'))   # (v80) À propos and the legal pages (docs_build.py)
 CATS = {'tout': ('Tout', 'All'), 'lire': ('Lire', 'Read'), 'memoriser': ('Mémoriser', 'Memorise'), 'histoires': ('Histoires', 'Stories'), 'manieres': ('Bonnes manières', 'Good manners')}
-DEF = {'fr': 'Nūr t’apprend l’islam à partir du Coran : le lire, le mémoriser, écouter ses histoires et pratiquer les bonnes manières au quotidien.',
-       'en': 'Nūr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day.'}
-HOME_TITLE = {'fr': 'Lire le Coran et mémoriser les sourates avec Nūr', 'en': 'Read the Quran and Memorise Surahs with Nūr'}
-BLOG_TITLE = {'fr': 'Le blog · Nūr', 'en': 'The blog · Nūr'}
+DEF = {'fr': 'Sefyr t’apprend l’islam à partir du Coran : le lire, le mémoriser, écouter ses histoires et pratiquer les bonnes manières au quotidien.',
+       'en': 'Sefyr teaches you Islam through the Quran: read it, memorise it, listen to its stories, and put good manners into practice every day.'}
+HOME_TITLE = {'fr': 'Lire le Coran et mémoriser les sourates avec Sefyr', 'en': 'Read the Quran and Memorise Surahs with Sefyr'}
+BLOG_TITLE = {'fr': 'Le blog · Sefyr', 'en': 'The blog · Sefyr'}
 BLOG_DESC = {'fr': 'Des articles pour lire, mémoriser et comprendre le Coran.', 'en': 'Articles to help you read, memorise and understand the Quran.'}
-TEAM = {'fr': 'L’équipe Nūr', 'en': 'The Nūr team'}
+TEAM = {'fr': 'L’équipe Sefyr', 'en': 'The Sefyr team'}
 MIN = {'fr': 'min de lecture', 'en': 'min read'}
 L = lambda lang, fr, en: fr if lang == 'fr' else en
 esc = lambda t: html.escape(t, quote=True)
@@ -103,9 +103,9 @@ def faq(body):
         if ans: out.append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}})
     return out if len(out) >= 2 else []
 
-ORG = {'@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'Nūr', 'url': ORIGIN + '/', 'logo': ORIGIN + '/assets/nur-icon.webp'}
+ORG = {'@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'Sefyr', 'url': ORIGIN + '/', 'logo': ORIGIN + '/assets/nur-icon.webp'}
 PUB = {'@type': 'Person', '@id': ORIGIN + '/#publisher', 'name': 'Ahmed Agoummadane', 'url': ORIGIN + '/mentions-legales/'}   # (v82) the publisher, Ahmed as a person (2026-11-10)
-SITE = {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'name': 'Nūr', 'url': ORIGIN + '/', 'inLanguage': ['fr', 'en'], 'publisher': {'@id': ORIGIN + '/#publisher'}}
+SITE = {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'name': 'Sefyr', 'url': ORIGIN + '/', 'inLanguage': ['fr', 'en'], 'publisher': {'@id': ORIGIN + '/#publisher'}}
 
 def page(lang, route, a=None):
     me = path(lang, route, a[lang]['slug'] if a else None)
@@ -116,7 +116,7 @@ def page(lang, route, a=None):
     else: title, desc, img, kind = a[lang]['metaTitle'], a[lang]['metaDesc'], ('/assets/img/' + a['img'] + '.webp' if a.get('img') else '/assets/nur-icon.webp'), 'article'
     graph = [ORG, PUB, SITE]
     if route == 'home':
-        graph.append({'@type': 'MobileApplication', 'name': 'Nūr', 'url': ORIGIN + me, 'description': DEF[lang], 'operatingSystem': 'iOS, Android',
+        graph.append({'@type': 'MobileApplication', 'name': 'Sefyr', 'url': ORIGIN + me, 'description': DEF[lang], 'operatingSystem': 'iOS, Android',
                       'applicationCategory': 'EducationalApplication', 'inLanguage': ['fr', 'en'], 'image': ORIGIN + '/assets/nur-icon.webp', 'publisher': {'@id': ORIGIN + '/#publisher'}})
     elif route == 'blog':
         graph.append({'@type': 'Blog', 'name': BLOG_TITLE[lang], 'url': ORIGIN + me, 'description': BLOG_DESC[lang], 'inLanguage': lang, 'publisher': {'@id': ORIGIN + '/#publisher'},
@@ -145,7 +145,7 @@ def page(lang, route, a=None):
             f'<link rel="canonical" href="{ORIGIN}{me}">\n'
             f'<link rel="alternate" hreflang="fr" href="{ORIGIN}{alt["fr"]}">\n<link rel="alternate" hreflang="en" href="{ORIGIN}{alt["en"]}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}{alt["fr"]}">\n'
-            f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="Nūr">\n<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="Sefyr">\n<meta property="og:title" content="{esc(title)}">\n'
             f'<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{ORIGIN}{me}">\n<meta property="og:image" content="{ORIGIN}{img}">\n'
             f'<meta property="og:locale" content="{L(lang, "fr_FR", "en_GB")}">\n<meta property="og:locale:alternate" content="{L(lang, "en_GB", "fr_FR")}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="/assets/nur-icon.webp">\n'
@@ -233,7 +233,7 @@ def md(h):
     h = re.sub(r'</p>', '\n\n', h); h = re.sub(r'<[^>]+>', '', h)
     return re.sub(r'\n{3,}', '\n\n', html.unescape(h)).strip()
 
-# ---- the short links (#320): getnurapp.com/go/<code>, one per bio and per Post, made by the marketing dashboard's
+# ---- the short links (#320, #506): sefyr.app/go/<code>, one per bio and per Post, made by the marketing dashboard's
 # links.py. GitHub Pages has no server, so each code is a folder with its own tiny page (served 200, so in-app browsers
 # and link previews treat it as a real page). The page shows nothing: its first script picks the visitor's target by
 # device and leaves at once (iPhone or iPad → App Store, Android → Google Play, anything else → this site with the tags).
@@ -263,7 +263,7 @@ def go_page(t):
     to = json.dumps({k: t[k] for k in ('ios', 'android', 'web')}).replace('</', '<\\/')
     return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
-            '<title>Nūr</title>\n'
+            '<title>Sefyr</title>\n'
             f'<script>(function(){{var t={to},u=navigator.userAgent||"",'
             'k=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"web";'
             'location.replace(t[k]);})();</script>\n'
@@ -301,7 +301,7 @@ io.open(p404, 'w', encoding='utf-8', newline='\n').write(s404.replace('<meta cha
 INDEXNOW = '99f35bf5a1b32fd5ce7c79ebb44ab429'   # (v82) IndexNow (Bing and others): the key file at the root proves the site is ours; indexnow_ping.py uses it
 io.open(os.path.join(OUT, INDEXNOW + '.txt'), 'w', encoding='utf-8').write(INDEXNOW)
 
-io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Nūr's website: every page is public. Search engines and AI assistants are welcome to read it.
+io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Sefyr's website: every page is public. Search engines and AI assistants are welcome to read it.
 User-agent: *
 Allow: /
 
@@ -328,36 +328,36 @@ for me, alt in urls:
 sm.append('</urlset>')
 io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
 
-# llms.txt: what Nūr is, in plain words, with every page (the facts are WHAT-NUR-IS.md's and legal-claims.md's)
+# llms.txt: what Sefyr is, in plain words, with every page (the facts are WHAT-NUR-IS.md's and legal-claims.md's)
 arts_en = '\n'.join(f'- [{plain(a["en"]["title"])}]({ORIGIN}{path("en", "article", a["en"]["slug"])}): {a["en"]["metaDesc"]}' for a in ARTICLES)
 arts_fr = '\n'.join(f'- [{plain(a["fr"]["title"])}]({ORIGIN}{path("fr", "article", a["fr"]["slug"])}): {a["fr"]["metaDesc"]}' for a in ARTICLES)
 docs_lines = '\n'.join(f'- [{d[lg]["title"]} ({"English" if lg == "en" else "French"})]({ORIGIN}{path(lg, "doc", d[lg]["slug"])}): {d[lg]["metaDesc"]}' for d in DOCS for lg in ('en', 'fr'))
-io.open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Nūr
+io.open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Sefyr
 
 > {DEF['en']}
 
-Nūr is a mobile app for iOS and Android, in French and English. Its French line: « {DEF['fr']} »
+Sefyr is a mobile app for iOS and Android, in French and English. Its French line: « {DEF['fr']} »
 
-## What Nūr teaches
+## What Sefyr teaches
 - **Reading the Quran**, starting from the first Arabic letter: the letters, joined letters, the vowel marks, then the page of the Quran itself. At the end of the reading part, a learner reads al-Fātiḥah and al-Ikhlāṣ from the page, unaided.
 - **Memorising the Quran**, surah by surah: al-Fātiḥah, then Juzʾ ʿAmma, then on through the Quran. Each passage is heard recited by Shaykh Maḥmūd Khalīl al-Ḥuṣarī, read along, read alone, then recited from memory; the app listens and shows which word to say again. A spaced revision brings back what the learner knows.
 - **Stories** of the prophets and companions, and the stories behind surahs, told aloud on illustrated pages, from the Quran and reports graded authentic.
-- **Good manners**: the words of the sunnah (what to say before eating, when someone sneezes, before sleep), learnt in Arabic with how to say them and what they mean, said aloud while Nūr listens, then brought back in the daily revision.
+- **Good manners**: the words of the sunnah (what to say before eating, when someone sneezes, before sleep), learnt in Arabic with how to say them and what they mean, said aloud while Sefyr listens, then brought back in the daily revision.
 
 ## Who it is for
 Adults and teenagers (the store audience is 13+): someone who cannot read an Arabic letter yet, someone who reads and wants to memorise, and someone who wants the stories and manners. A household can share one account with several learners.
 
-## What Nūr does not teach (at launch)
+## What Sefyr does not teach (at launch)
 The Arabic language (vocabulary and grammar), tajwīd, fiqh (rulings) and creed.
 
 ## Price
 A subscription, yearly or monthly. Each starts with a 7-day free trial for a first subscription. The price is shown on the App Store and Google Play for each country.
 
-## Who makes Nūr
+## Who makes Sefyr
 Ahmed Agoummadane, as a private individual. The legal notice gives the details.
 
 ## Privacy
-When the app listens to a recitation, it does so on the phone; recordings never leave it. Nūr shows no advertising and carries no advertising tracker.
+When the app listens to a recitation, it does so on the phone; recordings never leave it. Sefyr shows no advertising and carries no advertising tracker.
 
 ## Pages
 - [Home (French)]({ORIGIN}/): Moins de scroll. Plus de Coran.
@@ -375,7 +375,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 ## Optional
 - [Every article in full, as Markdown]({ORIGIN}/llms-full.txt)
 """)
-full = ['# Nūr: the About page and the blog, in full', '', f'> {DEF["en"]}', '']
+full = ['# Sefyr: the About page and the blog, in full', '', f'> {DEF["en"]}', '']
 about = next(d for d in DOCS if d['id'] == 'about')
 for lang in ('en', 'fr'):
     full += ['', '---', '', f'# {about[lang]["title"]}', '', f'URL: {ORIGIN}{path(lang, "doc", about[lang]["slug"])}', f'Language: {lang}', '', md(about[lang]['body'])]
