@@ -323,11 +323,10 @@ Allow: /
 
 Sitemap: {ORIGIN}/sitemap.xml
 """)
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+# hreflang lives in each page's head only, never again here (nur-seo METADATA.md § 7, G3: « one of the two, not both »)
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for me, alt, changed in urls:
-    sm.append(f'  <url><loc>{ORIGIN}{me}</loc><lastmod>{changed}</lastmod>'
-              f'<xhtml:link rel="alternate" hreflang="fr" href="{ORIGIN}{alt["fr"]}"/><xhtml:link rel="alternate" hreflang="en" href="{ORIGIN}{alt["en"]}"/>'
-              f'<xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}{alt["fr"]}"/></url>')
+    sm.append(f'  <url><loc>{ORIGIN}{me}</loc><lastmod>{changed}</lastmod></url>')
 sm.append('</urlset>')
 io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
 

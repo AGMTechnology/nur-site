@@ -1,8 +1,9 @@
 """The dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified;
-G2, each sitemap <lastmod> is the day the address's words last changed, never the build day.
+G2, each sitemap <lastmod> is the day the address's words last changed, never the build day; G3, hreflang in one place,
+each page's head, and none in the sitemap.
 Builds a copy of these sources in a temporary folder (blog_build.py, then site_build.py with an empty short-link table and
 the build day set by hand), reads the built pages, and prints PASS or FAIL per check. Nothing here touches the working tree.
-No browser, no network. Usage: python demos/probes/dates.py [g1] [g2]   (none: all)   exit 0 when every named check passes"""
+No browser, no network. Usage: python demos/probes/dates.py [g1] [g2] [g3]   (none: all)   exit 0 when every named check passes"""
 import io, json, os, re, shutil, subprocess, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -84,7 +85,20 @@ def g2(tmp, table):
     return bad
 
 
-CHECKS = {'g1': g1, 'g2': g2}
+def g3(tmp, table):
+    """the sitemap carries no xhtml:link, and every page's head still names its fr, en and x-default alternates"""
+    site = build(tmp, table, '2026-12-08')
+    sm, lm = lastmods(site)
+    bad = [f'the sitemap carries {sm.count("<xhtml:link")} xhtml:link'] if 'xhtml:link' in sm or 'xmlns:xhtml' in sm else []
+    origin = re.match(r'https://[^/]+', next(iter(lm), 'https://x')).group(0)
+    for u in lm:
+        head = io.open(os.path.join(site, *u[len(origin):].strip('/').split('/'), 'index.html'), encoding='utf-8').read().split('</head>')[0]
+        langs = sorted(re.findall(r'<link rel="alternate" hreflang="([\w-]+)"', head))
+        if langs != ['en', 'fr', 'x-default']: bad.append(f'{u}: the head names {langs}')
+    return bad
+
+
+CHECKS = {'g1': g1, 'g2': g2, 'g3': g3}
 
 if __name__ == '__main__':
     names = sys.argv[1:] or list(CHECKS)
