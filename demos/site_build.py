@@ -13,7 +13,6 @@ SRC = os.path.join(HERE, 'option-d', 'index.html')
 OUT = os.path.join(HERE, '..', 'site')
 ORIGIN = 'https://sefyr.app'   # (#507) the Brand name's domain from the Switch day; getnurapp.com and getnurapp.fr redirect here, page by page (redirects/)
 TODAY = datetime.date.today().isoformat()
-GO_LIVE = '2026-11-10'   # (v82) the day the site goes live, 'YYYY-MM-DD': every article's datePublished (Ahmed validated all eight, 2026-11-10)
 
 src = io.open(SRC, encoding='utf-8').read()
 cut = src.index('<svg width="0" height="0"')
@@ -130,7 +129,7 @@ def page(lang, route, a=None):
     else:
         T = a[lang]; words = len(plain(T['body']).split())
         graph.append({'@type': 'BlogPosting', 'headline': plain(T['title']), 'description': T['metaDesc'], 'inLanguage': lang, 'url': ORIGIN + me,
-                      'mainEntityOfPage': ORIGIN + me, 'image': ORIGIN + img, 'wordCount': words, **({'datePublished': GO_LIVE, 'dateModified': GO_LIVE} if GO_LIVE else {}), 'articleSection': L(lang, *CATS[a['cat']]),
+                      'mainEntityOfPage': ORIGIN + me, 'image': ORIGIN + img, 'wordCount': words, 'datePublished': a['published'], 'dateModified': a.get('modified') or a['published'], 'articleSection': L(lang, *CATS[a['cat']]),
                       'author': {'@type': 'Organization', 'name': TEAM[lang], 'url': ORIGIN + '/'}, 'publisher': {'@id': ORIGIN + '/#publisher'},
                       'isPartOf': {'@type': 'Blog', 'name': BLOG_TITLE[lang], 'url': ORIGIN + path(lang, 'blog')}})
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [

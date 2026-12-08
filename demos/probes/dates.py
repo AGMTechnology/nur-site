@@ -1,0 +1,78 @@
+"""The dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified.
+Builds a copy of these sources in a temporary folder (blog_build.py, then site_build.py with an empty short-link table and
+the build day set by hand), reads the built pages, and prints PASS or FAIL per check. Nothing here touches the working tree.
+No browser, no network. Usage: python demos/probes/dates.py g1        exit 0 when every named check passes"""
+import io, json, os, re, shutil, subprocess, sys, tempfile
+sys.stdout.reconfigure(encoding='utf-8')
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+
+# site_build.py reads the build day from datetime.date.today(); this runs it with that day set by hand
+RUN_ON = r'''
+import datetime as _real, runpy, sys, types
+DAY = sys.argv[1]
+fake = types.ModuleType('datetime'); fake.__dict__.update(_real.__dict__)
+class date(_real.date):
+    @classmethod
+    def today(cls): return cls.fromisoformat(DAY)
+fake.date = date; sys.modules['datetime'] = fake
+sys.argv = [sys.argv[2]]; runpy.run_path(sys.argv[0], run_name='__main__')
+'''
+
+
+def copy_sources():
+    tmp = tempfile.mkdtemp(prefix='sefyr-dates-')
+    for name in ('blog', 'pages', 'demos'):
+        shutil.copytree(os.path.join(ROOT, name), os.path.join(tmp, name), ignore=shutil.ignore_patterns('__pycache__', 'probes'))
+    table = os.path.join(tmp, 'go-table.json')
+    io.open(table, 'w', encoding='utf-8').write('{}')
+    return tmp, table
+
+
+def build(tmp, table, day):
+    env = {**os.environ, 'NUR_GO_TABLE': table, 'PYTHONIOENCODING': 'utf-8'}
+    for args in ([os.path.join(tmp, 'demos', 'blog_build.py')], ['-c', RUN_ON, day, os.path.join(tmp, 'demos', 'site_build.py')]):
+        r = subprocess.run([sys.executable, *args], capture_output=True, env=env, cwd=tmp)
+        if r.returncode:
+            sys.exit('build failed: ' + r.stdout.decode('utf-8', 'replace')[-600:] + r.stderr.decode('utf-8', 'replace')[-600:])
+    return os.path.join(tmp, 'site')
+
+
+def articles(tmp):
+    return [json.load(io.open(os.path.join(tmp, 'blog', f), encoding='utf-8')) for f in sorted(os.listdir(os.path.join(tmp, 'blog'))) if f.endswith('.json')]
+
+
+def posting(site, lang, slug):
+    p = os.path.join(site, *(['en'] if lang == 'en' else []), 'blog', slug, 'index.html')
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', io.open(p, encoding='utf-8').read(), re.S).group(1).replace('<\\/', '</'))
+    return next(x for x in ld['@graph'] if x['@type'] == 'BlogPosting')
+
+
+def g1(tmp, table):
+    """each article page prints its own file's two days; an article with no `published` day fails"""
+    site, bad = build(tmp, table, '2026-12-08'), []
+    for a in articles(tmp):
+        if not a.get('published'):
+            bad.append(f"{a['id']}: no `published` day in blog/{a['id']}.json"); continue
+        want = (a['published'], a.get('modified') or a['published'])
+        for lang in ('fr', 'en'):
+            b = posting(site, lang, a[lang]['slug'])
+            got = (b.get('datePublished'), b.get('dateModified'))
+            if got != want: bad.append(f"{a['id']} ({lang}): the page says {got}, the file says {want}")
+    return bad
+
+
+CHECKS = {'g1': g1}
+
+if __name__ == '__main__':
+    names = sys.argv[1:] or list(CHECKS)
+    tmp, table = copy_sources()
+    failed = 0
+    try:
+        for n in names:
+            bad = CHECKS[n](tmp, table)
+            print(('PASS ' if not bad else 'FAIL ') + n + ': ' + CHECKS[n].__doc__)
+            for b in bad: print('   ', b)
+            failed += bool(bad)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    sys.exit(1 if failed else 0)
