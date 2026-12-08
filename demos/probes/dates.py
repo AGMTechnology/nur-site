@@ -1,7 +1,8 @@
-"""The dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified.
+"""The dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified;
+G2, each sitemap <lastmod> is the day the address's words last changed, never the build day.
 Builds a copy of these sources in a temporary folder (blog_build.py, then site_build.py with an empty short-link table and
 the build day set by hand), reads the built pages, and prints PASS or FAIL per check. Nothing here touches the working tree.
-No browser, no network. Usage: python demos/probes/dates.py g1        exit 0 when every named check passes"""
+No browser, no network. Usage: python demos/probes/dates.py [g1] [g2]   (none: all)   exit 0 when every named check passes"""
 import io, json, os, re, shutil, subprocess, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -61,7 +62,29 @@ def g1(tmp, table):
     return bad
 
 
-CHECKS = {'g1': g1}
+def lastmods(site):
+    sm = io.open(os.path.join(site, 'sitemap.xml'), encoding='utf-8').read()
+    return sm, dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', sm))
+
+
+def g2(tmp, table):
+    """two builds on two days with no change of words write the same sitemap.xml; an article's <lastmod> is its modified, else its published day; the blog index's is its newest article's"""
+    one, lm = lastmods(build(tmp, table, '2026-12-08'))
+    two, _ = lastmods(build(tmp, table, '2026-12-09'))
+    bad = [] if one == two else ['the sitemap of 2026-12-08 and the sitemap of 2026-12-09 differ, with no word changed']
+    origin = re.match(r'https://[^/]+', next(iter(lm), 'https://x')).group(0)
+    days = []
+    for a in articles(tmp):
+        day = a.get('modified') or a.get('published'); days.append(day)
+        for lang in ('fr', 'en'):
+            u = origin + ('/en' if lang == 'en' else '') + '/blog/' + a[lang]['slug'] + '/'
+            if lm.get(u) != day: bad.append(f'{u}: <lastmod> {lm.get(u)}, the article says {day}')
+    for u in (origin + '/blog/', origin + '/en/blog/'):
+        if lm.get(u) != max(days): bad.append(f'{u}: <lastmod> {lm.get(u)}, the newest article is {max(days)}')
+    return bad
+
+
+CHECKS = {'g1': g1, 'g2': g2}
 
 if __name__ == '__main__':
     names = sys.argv[1:] or list(CHECKS)

@@ -6,13 +6,13 @@ plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and the assets. Every page
 what the script would draw (the blog's cards, an article's text), translates the static words for /en/, and adds the
 head a crawler reads (title, description, canonical, hreflang, Open Graph, JSON-LD).
 Usage: python site_build.py   →   site/ (beside demos/), which publish_site.ps1 reads"""
-import html, io, json, os, re, shutil, subprocess, sys, datetime
+import html, io, json, os, re, shutil, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'option-d', 'index.html')
 OUT = os.path.join(HERE, '..', 'site')
 ORIGIN = 'https://sefyr.app'   # (#507) the Brand name's domain from the Switch day; getnurapp.com and getnurapp.fr redirect here, page by page (redirects/)
-TODAY = datetime.date.today().isoformat()
+WORDS_CHANGED = '2026-12-05'   # the day the home page's and the site pages' words last changed (the Switch, #507): their sitemap <lastmod>. Move it in the commit that changes their words
 
 src = io.open(SRC, encoding='utf-8').read()
 cut = src.index('<svg width="0" height="0"')
@@ -278,11 +278,15 @@ for code, t in GO.items():
 # ---- build
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
+# each address with the day its words last changed (its sitemap <lastmod>, nur-seo METADATA.md § 4): an article's own
+# `modified`, else its `published`; the blog index, its newest article's; the home page and the site pages, WORDS_CHANGED
+day = lambda a: a.get('modified') or a['published']
+NEWEST = max(day(a) for a in ARTICLES)
 urls = []
 for lang in ('fr', 'en'):
-    urls.append(page(lang, 'home')); urls.append(page(lang, 'blog'))
-    for a in ARTICLES: urls.append(page(lang, 'article', a))
-    for d in DOCS: urls.append(page(lang, 'doc', d))
+    urls.append((*page(lang, 'home'), WORDS_CHANGED)); urls.append((*page(lang, 'blog'), NEWEST))
+    for a in ARTICLES: urls.append((*page(lang, 'article', a), day(a)))
+    for d in DOCS: urls.append((*page(lang, 'doc', d), WORDS_CHANGED))
 shutil.copytree(os.path.join(HERE, 'option-d', 'assets'), os.path.join(OUT, 'assets'))
 shutil.copytree(os.path.join(HERE, 'vendor'), os.path.join(OUT, 'assets', 'vendor'))   # (v82) vendor_fetch.py
 # (v82, code review) GitHub Pages: the custom domain survives every build, and an unknown address gets the home page
@@ -320,8 +324,8 @@ Allow: /
 Sitemap: {ORIGIN}/sitemap.xml
 """)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for me, alt in urls:
-    sm.append(f'  <url><loc>{ORIGIN}{me}</loc><lastmod>{TODAY}</lastmod>'
+for me, alt, changed in urls:
+    sm.append(f'  <url><loc>{ORIGIN}{me}</loc><lastmod>{changed}</lastmod>'
               f'<xhtml:link rel="alternate" hreflang="fr" href="{ORIGIN}{alt["fr"]}"/><xhtml:link rel="alternate" hreflang="en" href="{ORIGIN}{alt["en"]}"/>'
               f'<xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}{alt["fr"]}"/></url>')
 sm.append('</urlset>')
@@ -385,7 +389,7 @@ for lang in ('en', 'fr'):
 io.open(os.path.join(OUT, 'llms-full.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(full) + '\n')
 
 print('pages:', len(urls))
-for me, _ in urls: print('  ', me)
+for me, _, changed in urls: print('  ', me, changed)
 print('short links:', len(GO), 'pages under /go/ (from links.py site)' if not os.environ.get('NUR_GO_TABLE') else 'pages under /go/ (from ' + os.environ['NUR_GO_TABLE'] + ')')
 tot = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
 print('site size:', round(tot / 1e6, 1), 'MB →', os.path.abspath(OUT))
