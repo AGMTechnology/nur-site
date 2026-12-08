@@ -3,6 +3,7 @@
   "cat": "memoriser",
   "min": 4,
   "published": "2026-11-10",
+  "modified": "2026-12-05",
   "imgIdea": "The Mémoriser recite screen (assets/img/scr-q-listen-a.webp in the demo: the āyah on its card, Sefyr listening, the record button). It is an English capture, so the French page needs the same screen captured in French.",
   "fr": {
     "slug": "comment-apprendre-une-sourate-rapidement",
