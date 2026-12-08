@@ -1,4 +1,4 @@
-"""The dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified;
+"""(nur-seo METADATA.md § 7) probe: the dates a search engine reads (nur-seo METADATA.md § 7): G1, each article's own datePublished and dateModified;
 G2, each sitemap <lastmod> is the day the address's words last changed, never the build day; G3, hreflang in one place,
 each page's head, and none in the sitemap.
 Builds a copy of these sources in a temporary folder (blog_build.py, then site_build.py with an empty short-link table and
@@ -8,7 +8,7 @@ import io, json, os, re, shutil, subprocess, sys, tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
-# site_build.py reads the build day from datetime.date.today(); this runs it with that day set by hand
+# runs site_build.py with datetime.date.today() set by hand, so a builder that read the clock again would show in g2
 RUN_ON = r'''
 import datetime as _real, runpy, sys, types
 DAY = sys.argv[1]
@@ -82,6 +82,9 @@ def g2(tmp, table):
             if lm.get(u) != day: bad.append(f'{u}: <lastmod> {lm.get(u)}, the article says {day}')
     for u in (origin + '/blog/', origin + '/en/blog/'):
         if lm.get(u) != max(days): bad.append(f'{u}: <lastmod> {lm.get(u)}, the newest article is {max(days)}')
+    words = re.search(r"^WORDS_CHANGED = '([\d-]+)'", io.open(os.path.join(tmp, 'demos', 'site_build.py'), encoding='utf-8').read(), re.M)
+    for u, d in lm.items():
+        if '/blog/' not in u and d != (words and words.group(1)): bad.append(f'{u}: <lastmod> {d}, WORDS_CHANGED is {words and words.group(1)}')
     return bad
 
 
@@ -89,7 +92,7 @@ def g3(tmp, table):
     """the sitemap carries no xhtml:link, and every page's head still names its fr, en and x-default alternates"""
     site = build(tmp, table, '2026-12-08')
     sm, lm = lastmods(site)
-    bad = [f'the sitemap carries {sm.count("<xhtml:link")} xhtml:link'] if 'xhtml:link' in sm or 'xmlns:xhtml' in sm else []
+    bad = [f'the sitemap still names xhtml ({sm.count("<xhtml:link")} xhtml:link)'] if 'xhtml' in sm else []
     origin = re.match(r'https://[^/]+', next(iter(lm), 'https://x')).group(0)
     for u in lm:
         head = io.open(os.path.join(site, *u[len(origin):].strip('/').split('/'), 'index.html'), encoding='utf-8').read().split('</head>')[0]

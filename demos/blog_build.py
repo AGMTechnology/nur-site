@@ -33,6 +33,10 @@ def check(a):
     out = []
     for k in ('id', 'cat', 'min', 'fr', 'en'):
         if k not in a: out.append(f'missing {k}')
+    # (nur-seo § 7, G1) the days a search engine reads: `published` always, `modified` once the words changed, never before it
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(a.get('published', ''))): out.append(f"DATE: `published` is {a.get('published')!r}, not a YYYY-MM-DD day")
+    if 'modified' in a and not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(a['modified'])) and a['modified'] >= str(a.get('published', ''))):
+        out.append(f"DATE: `modified` is {a['modified']!r}, not a YYYY-MM-DD day on or after `published`")
     if a.get('cat') not in CATS: out.append(f"cat '{a.get('cat')}' is not one of {sorted(CATS)}")
     for lang in ('fr', 'en'):
         L = a.get(lang, {})
@@ -70,7 +74,8 @@ for i in ORDER:
     for x in issues: print('   ', x)
     arts.append(a)
 if any('FORBIDDEN' in x for a in arts for x in check(a)): sys.exit('forbidden markup in an article: nothing written')   # (v82) the build fails
-if '--check' in sys.argv: sys.exit(0)
+if '--check' in sys.argv: sys.exit(0)   # a draft checked beside its article Batch has no day yet: `cadence.py admit` writes it
+if any(x.startswith('DATE') for a in arts for x in check(a)): sys.exit('an article has no valid day: nothing written')   # (nur-seo § 7, G1)
 s = io.open(PAGE, encoding='utf-8').read()
 a0, a1 = s.index('/*ARTICLES*/') + len('/*ARTICLES*/'), s.index('/*/ARTICLES*/')
 # (inside a <script>: no « </ » and no « <!-- » in the raw text; the escapes read back the same in JavaScript)

@@ -106,6 +106,8 @@ ORG = {'@type': 'Organization', '@id': ORIGIN + '/#org', 'name': 'Sefyr', 'url':
 PUB = {'@type': 'Person', '@id': ORIGIN + '/#publisher', 'name': 'Ahmed Agoummadane', 'url': ORIGIN + '/mentions-legales/'}   # (v82) the publisher, Ahmed as a person (2026-11-10)
 SITE = {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'name': 'Sefyr', 'url': ORIGIN + '/', 'inLanguage': ['fr', 'en'], 'publisher': {'@id': ORIGIN + '/#publisher'}}
 
+day = lambda a: a.get('modified') or a['published']   # an article's last real change: `modified`, else `published` (nur-seo § 7, G1)
+
 def page(lang, route, a=None):
     me = path(lang, route, a[lang]['slug'] if a else None)
     alt = {lg: path(lg, route, a[lg]['slug'] if a else None) for lg in ('fr', 'en')}
@@ -129,7 +131,7 @@ def page(lang, route, a=None):
     else:
         T = a[lang]; words = len(plain(T['body']).split())
         graph.append({'@type': 'BlogPosting', 'headline': plain(T['title']), 'description': T['metaDesc'], 'inLanguage': lang, 'url': ORIGIN + me,
-                      'mainEntityOfPage': ORIGIN + me, 'image': ORIGIN + img, 'wordCount': words, 'datePublished': a['published'], 'dateModified': a.get('modified') or a['published'], 'articleSection': L(lang, *CATS[a['cat']]),
+                      'mainEntityOfPage': ORIGIN + me, 'image': ORIGIN + img, 'wordCount': words, 'datePublished': a['published'], 'dateModified': day(a), 'articleSection': L(lang, *CATS[a['cat']]),
                       'author': {'@type': 'Organization', 'name': TEAM[lang], 'url': ORIGIN + '/'}, 'publisher': {'@id': ORIGIN + '/#publisher'},
                       'isPartOf': {'@type': 'Blog', 'name': BLOG_TITLE[lang], 'url': ORIGIN + path(lang, 'blog')}})
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
@@ -280,7 +282,6 @@ if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 # each address with the day its words last changed (its sitemap <lastmod>, nur-seo METADATA.md § 4): an article's own
 # `modified`, else its `published`; the blog index, its newest article's; the home page and the site pages, WORDS_CHANGED
-day = lambda a: a.get('modified') or a['published']
 NEWEST = max(day(a) for a in ARTICLES)
 urls = []
 for lang in ('fr', 'en'):
@@ -325,7 +326,7 @@ Sitemap: {ORIGIN}/sitemap.xml
 """)
 # hreflang lives in each page's head only, never again here (nur-seo METADATA.md § 7, G3: « one of the two, not both »)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for me, alt, changed in urls:
+for me, _, changed in urls:
     sm.append(f'  <url><loc>{ORIGIN}{me}</loc><lastmod>{changed}</lastmod></url>')
 sm.append('</urlset>')
 io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
