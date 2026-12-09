@@ -8,10 +8,12 @@ BLOG = os.path.join(HERE, '..', 'blog')
 PAGE = os.path.join(HERE, 'option-d', 'index.html')
 
 # newest first: the research's rank (SEO-BLOG-KEYWORDS-257 §4); the first three lead the blog
-ORDER = ['que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
+ORDER = ['sourate-al-ikhlas', 'que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
 # pictures: Sefyr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
 # Arabic covers are copied from the app's data (quran-text.json 78:1, surah-meta.json 105)
 LOOK = {
+  # (nur-seo 2026-12-09) a letter cover: no Sefyr scene for this sūrah among the site's pictures; the Arabic is copied from the app's surah-meta.json (112)
+  'sourate-al-ikhlas': {'typo': 'سُورَةُ الإِخۡلَاصِ', 'gold': True},
   # (nur-seo 2026-12-08) a letter cover: no Sefyr scene for a meal yet; the Arabic is copied from the app's phrases.ts (bismillah-food)
   'que-dire-avant-de-manger': {'typo': 'بِسْمِ اللَّهِ'},
   'apprendre-sourate': {'img': 'kawthar-p2', 'pos': '50% 50%', 'alt': {'fr': 'Des hommes assis ensemble sous un toit de palmes, à l’ombre.', 'en': 'Men sitting together in the shade of a palm-leaf roof.'}},
