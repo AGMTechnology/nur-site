@@ -40,6 +40,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [Conditions d’utilisation (French)](https://sefyr.app/conditions/): Les conditions d’utilisation de l’appli Sefyr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.
 
 ## Articles (English)
+- [Surah Al Ikhlas: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-ikhlas/): The 4 verses of Surah Al Ikhlas in Arabic, in transliteration and in English, what each one means, and the story of the man who loved to recite it.
 - [What to Say Before Eating in Islam, and After the Meal](https://sefyr.app/en/blog/what-to-say-before-eating-in-islam/): Before eating, you say Bismillāh. If you forgot, Bismillāhi awwalahu wa ākhirahu. After the meal, al-ḥamdu lillāh. The words and what they mean.
 - [How to Memorise a Surah Fast and Keep It](https://sefyr.app/en/blog/how-to-memorize-a-surah-fast/): Listen to the surah, read it, recite it from memory, then revise it over the next few days. A step-by-step method, and how long it takes.
 - [Juz Amma Surah List in Order, and Where to Start](https://sefyr.app/en/blog/juz-amma-surah-list/): The 37 surahs of Juz Amma in the order of the Quran, with the meaning of each name, how many hizb they fill, and which surah to memorise first.
@@ -51,6 +52,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [What to Say When Someone Sneezes in Islam](https://sefyr.app/en/blog/what-to-say-when-someone-sneezes-in-islam/): When someone sneezes, they say al-ḥamdu lillāh and you reply Yarḥamuka-llāh. Here are the words, what they mean, and what to do when someone keeps sneezing.
 
 ## Articles (French)
+- [Sourate Al Ikhlas : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-ikhlas/): Les 4 versets de la sourate Al Ikhlas en arabe, en phonétique et en français, le sens de chacun, et l’histoire de l’homme qui aimait la réciter.
 - [Que dire avant de manger en islam, et après le repas](https://sefyr.app/blog/que-dire-avant-de-manger-islam/): Avant de manger, tu dis « Bismillāh ». Si tu l’as oublié, « Bismillāhi awwalahou wa ākhirahou ». Après le repas, « al-ḥamdou lillāh ». Les mots et leur sens.
 - [Comment apprendre une sourate rapidement et la garder](https://sefyr.app/blog/comment-apprendre-une-sourate-rapidement/): Écoute la sourate, lis-la, récite-la de mémoire, puis fais-la revenir les jours suivants. La méthode pas à pas, et combien de temps compter.
 - [Juz Amma : la liste des 37 sourates, dans l’ordre](https://sefyr.app/blog/juz-amma-liste-des-sourates/): Les 37 sourates de Juz Amma, dans l’ordre du Coran, avec le sens de leur nom. Combien de hizb elles font, et par laquelle commencer à mémoriser.
