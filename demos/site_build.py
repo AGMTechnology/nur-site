@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'option-d', 'index.html')
 OUT = os.path.join(HERE, '..', 'site')
 ORIGIN = 'https://sefyr.app'   # (#507) the Brand name's domain from the Switch day; getnurapp.com and getnurapp.fr redirect here, page by page (redirects/)
-WORDS_CHANGED = '2026-12-05'   # the day the home page's and the site pages' words last changed (the Switch, #507): their sitemap <lastmod>. Move it in the commit that changes their words
+WORDS_CHANGED = '2026-12-12'   # the day the home page's and the site pages' words last changed (#541: the privacy page's short-link paragraph): their sitemap <lastmod>. Move it in the commit that changes their words
 
 src = io.open(SRC, encoding='utf-8').read()
 cut = src.index('<svg width="0" height="0"')
