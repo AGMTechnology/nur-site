@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'option-d', 'index.html')
 OUT = os.path.join(HERE, '..', 'site')
 ORIGIN = 'https://sefyr.app'   # (#507) the Brand name's domain from the Switch day; getnurapp.com and getnurapp.fr redirect here, page by page (redirects/)
-WORDS_CHANGED = '2026-12-05'   # the day the home page's and the site pages' words last changed (the Switch, #507): their sitemap <lastmod>. Move it in the commit that changes their words
+WORDS_CHANGED = '2026-12-12'   # the day the home page's and the site pages' words last changed (#541: the privacy page's short-link paragraph): their sitemap <lastmod>. Move it in the commit that changes their words
 
 src = io.open(SRC, encoding='utf-8').read()
 cut = src.index('<svg width="0" height="0"')
@@ -238,7 +238,8 @@ def md(h):
 # links.py. GitHub Pages has no server, so each code is a folder with its own tiny page (served 200, so in-app browsers
 # and link previews treat it as a real page). The page shows nothing: its first script picks the visitor's target by
 # device and leaves at once (iPhone or iPad → App Store, Android → Google Play, anything else → this site with the tags).
-# It sets no cookie, stores nothing and asks nothing of any server before it leaves. While a store's switch is off in the
+# It sets no cookie and stores nothing; as it leaves it sends one tap to our own Supabase (#541, TAP_URL below), and never
+# waits for the answer. While a store's switch is off in the
 # dashboard's config.json, links.py already gives that store's phones the website link. A code no page carries reaches
 # 404.html, whose first script sends any /go/ address to the home page.
 DASHBOARD = os.environ.get('NUR_DASHBOARD', r'C:\Users\ahmed\tools\nur-dashboard')
@@ -260,13 +261,23 @@ def go_table():
 GO_GUARD = ("<script>(function(){var p=location.pathname;if(!/^\\/go(\\/|$)/i.test(p))return;"   # (#320) an unknown short link
             "var l=p.toLowerCase();location.replace(l!==p&&l.split('/')[2]?l:'/');})();</script>\n")   # → its lower case, else home
 
-def go_page(t):
+# (#541) The tap counter: each short-link page sends one tap, its code and the kind of phone, to our own Supabase as it
+# sends the visitor on (nur app, supabase/schema.sql § Short-link taps; the server adds the minute and refuses every read).
+# Production's public address and key, the ones the app ships. NUR_TAP_URL names another project's door: the read-back on
+# the dev project. The beacon is queued and the page leaves at once, so a slow or refused tap never holds the phone.
+TAP_URL = os.environ.get('NUR_TAP_URL') or ('https://yttgwkqvzpwrtrodosun.supabase.co/rest/v1/rpc/count_short_link_tap'
+                                            '?apikey=sb_publishable_cFpoAQ6m7nOAWZxvifE-HQ_mhzcmROt')
+assert re.fullmatch(r'https://[a-z0-9]{20}\.supabase\.co/rest/v1/rpc/count_short_link_tap\?apikey=sb_publishable_[\w-]+', TAP_URL), \
+    f'the tap counter must be a Supabase project\'s count_short_link_tap with its public key: {TAP_URL}'
+
+def go_page(code, t):
     to = json.dumps({k: t[k] for k in ('ios', 'android', 'web')}).replace('</', '<\\/')
     return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
             '<title>Sefyr</title>\n'
             f'<script>(function(){{var t={to},u=navigator.userAgent||"",'
             'k=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"web";'
+            f'try{{navigator.sendBeacon({json.dumps(TAP_URL)},new URLSearchParams({{code:{json.dumps(code)},platform:k}}))}}catch(e){{}}'
             'location.replace(t[k]);})();</script>\n'
             f'<noscript><meta http-equiv="refresh" content="0;url={esc(t["web"])}"></noscript>\n'
             '</head>\n<body></body>\n</html>\n')
@@ -297,7 +308,7 @@ io.open(os.path.join(OUT, '.nojekyll'), 'w').write('')   # (v82) GitHub Pages se
 
 for code, t in GO.items():   # (#320) one page per short link
     os.makedirs(os.path.join(OUT, 'go', code))
-    io.open(os.path.join(OUT, 'go', code, 'index.html'), 'w', encoding='utf-8', newline='\n').write(go_page(t))
+    io.open(os.path.join(OUT, 'go', code, 'index.html'), 'w', encoding='utf-8', newline='\n').write(go_page(code, t))
 p404 = os.path.join(OUT, '404.html')
 s404 = io.open(p404, encoding='utf-8').read()
 assert s404.count('<meta charset="utf-8">\n') == 1

@@ -2,12 +2,21 @@
 without its slash is redirected, a missing address gets 404.html with status 404), then opens short links as an iPhone,
 an iPad in desktop mode, an Android phone, a computer and a browser without script. It prints where each one was sent,
 every request that left the site before it was sent, and the cookies and storage it left.
+(#541) Each page with script sends one tap to our Supabase (`count_short_link_tap`) as it sends the phone on: the
+probe checks it is exactly one, with the link's code and the kind of phone, and that the phone is sent on when the
+tap is refused or never answered. A tap is stopped here and answered by the probe, unless GOLINKS_TAP=live lets it
+through to the project the build names (the read-back on the dev project).
 Takes `<site folder> <port> <on|off> <code> <token>`: on = the build made with both store switches on, off = both off.
 On Ahmed's machine it runs through tools\\heavy\\heavy.ps1."""
 import sys, os, threading, functools, http.server, socketserver
 sys.stdout.reconfigure(encoding='utf-8')
 from playwright.sync_api import sync_playwright
 folder, port, mode, code, token = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+TAP_PATH = "/rest/v1/rpc/count_short_link_tap"   # (#541) the one door a page has into our Supabase
+LIVE = os.environ.get("GOLINKS_TAP") == "live"
+if LIVE and "yttgwkqvzpwrtrodosun" in open(os.path.join(folder, "go", code, "index.html"), encoding="utf-8").read():
+    sys.exit("golinks: GOLINKS_TAP=live refused: this build sends its taps to nur-prod, where they would be counted "
+             "(build with NUR_TAP_URL naming the dev project)")
 
 def exact_case(path):
     """GitHub Pages reads addresses case by case; Windows does not, so each part is checked against the folder"""
@@ -51,51 +60,81 @@ WEB_PART = f"utm_campaign={token}"
 WEB = "https://sefyr.app/?"   # the website link starts so, its tags after
 fails = []
 
-def visit(label, path, ua, touch_points=None, js=True):
-    """open B+path; every request leaving the site is recorded and stopped; returns (first outside URL, the rest, final local URL)"""
+def visit(label, path, ua, touch_points=None, js=True, tap="answered"):
+    """open B+path; every request leaving the site is recorded and stopped, a tap included, which the probe answers
+    as `tap` says: « answered » (204, as the server does), « refused » (401), « hung » (never answered) or « live »
+    (let through, GOLINKS_TAP=live). Returns (first outside request that is not a tap, the rest, final local URL,
+    what the page left behind, the taps as (method, content type, body, url))"""
+    tap = "live" if LIVE else tap
     with sync_playwright() as p:
         b = p.chromium.launch(); ctx = b.new_context(user_agent=ua, java_script_enabled=js)
         if touch_points: ctx.add_init_script(f"Object.defineProperty(Navigator.prototype, 'maxTouchPoints', {{get: () => {touch_points}}})")
-        out = []
+        out, taps, hung = [], [], []
         def route(r):
-            if r.request.url.startswith(B): return r.continue_()
-            out.append((r.request.resource_type, r.request.url)); r.abort()
+            q = r.request
+            if q.url.startswith(B): return r.continue_()
+            if TAP_PATH in q.url:
+                taps.append((q.method, q.headers.get("content-type", ""), q.post_data or "", q.url))
+                if tap == "live": return r.continue_()
+                if tap == "hung": hung.append(r); return   # never answered: the page must not wait for it
+                return r.fulfill(status=204 if tap == "answered" else 401, body="")
+            out.append((q.resource_type, q.url)); r.abort()
         ctx.route("**/*", route)
         pg = ctx.new_page(); statuses = []
         pg.on("response", lambda resp: statuses.append((resp.status, resp.url[len(B):])) if resp.url.startswith(B) else None)
         try: pg.goto(B + path, wait_until="load", timeout=15000)
         except Exception: pass                      # the page left for a stopped outside address: expected
-        pg.wait_for_timeout(1500)
+        # ⚠️ live, the browser stays open 6 s: a beacon still in flight dies with it (the first live run lost its first
+        # tap at 1.5 s), and Playwright reports no answer for a beacon whose page has left, so the database read-back
+        # is what counts the taps that landed
+        pg.wait_for_timeout(6000 if tap == "live" else 1500)
         state = ctx.storage_state(); final = pg.url
+        for r in hung:                              # the phone was sent on while it hung; now let it go, quietly
+            try: r.abort()
+            except Exception: pass
         b.close()
     left = state["cookies"] + [o for o in state["origins"] if o.get("localStorage")]
     print(f"{label:<34} {path:<14} statuses {statuses[:3]}")
     print(f"{'':<34} sent to: {out[0][1] if out else final}")
+    for t in taps: print(f"{'':<34} tap ({tap}): {t[0]} {t[2]!r} as {t[1]!r} to {t[3].split('?')[0]}")
     if out[1:]: print(f"{'':<34} other outside requests: {out[1:]}")
     if left: print(f"{'':<34} left behind: {left}")
-    return (out[0] if out else None), out[1:], final, left
+    return (out[0] if out else None), out[1:], final, left, taps
 
-def expect(label, got, want_start, want_in=None):
+def one_tap(got, platform):
+    """(#541) exactly one tap, a form POST with the public key in its address and the two facts as its body;
+    no tap at all when `platform` is None (a browser without script)"""
+    taps = got[4]
+    if platform is None: return not taps
+    return (len(taps) == 1 and taps[0][0] == "POST" and taps[0][1].startswith("application/x-www-form-urlencoded")
+            and taps[0][2] == f"code={code}&platform={platform}" and "?apikey=sb_publishable_" in taps[0][3])
+
+def expect(label, got, want_start, want_in=None, platform=None):
     url = got[0][1] if got[0] else ''
     ok = (got[0] is None or got[0][0] == 'document') and url.startswith(want_start) and (want_in is None or want_in in url) and not got[1] and not got[3]
-    if not ok: fails.append(label)
-    print(f"{'':<34} {'PASS' if ok else 'FAIL'}")
+    tapped = one_tap(got, platform)
+    if not (ok and tapped): fails.append(label)
+    print(f"{'':<34} {'PASS' if ok and tapped else 'FAIL'}" + ("" if tapped else f" (taps: want {'one, ' + platform if platform else 'none'}, got {len(got[4])})"))
 
 g = f"/go/{code}/"
-expect("iPhone", visit("iPhone", g, IPHONE), APP_STORE if store else WEB, None if store else WEB_PART)
-expect("iPad, desktop mode", visit("iPad, desktop mode", g, IPAD_DESKTOP, touch_points=5), APP_STORE if store else WEB, None if store else WEB_PART)
+expect("iPhone", visit("iPhone", g, IPHONE), APP_STORE if store else WEB, None if store else WEB_PART, "ios")
+expect("iPad, desktop mode", visit("iPad, desktop mode", g, IPAD_DESKTOP, touch_points=5), APP_STORE if store else WEB, None if store else WEB_PART, "ios")
 expect("Android phone", visit("Android phone", g, ANDROID), PLAY_START if store else WEB,
-       f"utm_campaign%3D{token}" if store else WEB_PART)
-expect("computer", visit("computer", g, DESKTOP), WEB, WEB_PART)
-expect("Mac without touch", visit("Mac without touch", g, IPAD_DESKTOP), WEB, WEB_PART)
-expect("no slash, computer", visit("no slash, computer", g.rstrip('/'), DESKTOP), WEB, WEB_PART)
-expect("upper case, computer", visit("upper case, computer", g.upper(), DESKTOP), WEB, WEB_PART)
-expect("no script, computer", visit("no script, computer", g, DESKTOP, js=False), WEB, WEB_PART)
+       f"utm_campaign%3D{token}" if store else WEB_PART, "android")
+expect("computer", visit("computer", g, DESKTOP), WEB, WEB_PART, "web")
+expect("Mac without touch", visit("Mac without touch", g, IPAD_DESKTOP), WEB, WEB_PART, "web")
+expect("no slash, computer", visit("no slash, computer", g.rstrip('/'), DESKTOP), WEB, WEB_PART, "web")
+expect("upper case, computer", visit("upper case, computer", g.upper(), DESKTOP), WEB, WEB_PART, "web")
+expect("no script, computer", visit("no script, computer", g, DESKTOP, js=False), WEB, WEB_PART, None)
+if not LIVE:   # (#541) the phone is sent on whatever the tap's answer, and without waiting for one
+    expect("iPhone, tap refused", visit("iPhone, tap refused", g, IPHONE, tap="refused"), APP_STORE if store else WEB, None if store else WEB_PART, "ios")
+    expect("Android, tap never answered", visit("Android, tap never answered", g, ANDROID, tap="hung"), PLAY_START if store else WEB,
+           f"utm_campaign%3D{token}" if store else WEB_PART, "android")
 for label, path in (("unknown code", "/go/zzzz/"), ("unknown code, upper case", "/go/ZZZZ/"), ("bare /go/", "/go/"), ("/go, no slash", "/go")):
-    first, rest, final, left = visit(label, path, IPHONE)
-    ok = final == B + "/" and first is None and not left
+    first, rest, final, left, taps = visit(label, path, IPHONE)
+    ok = final == B + "/" and first is None and not left and not taps
     if not ok: fails.append(label)
-    print(f"{'':<34} {'PASS' if ok else 'FAIL'} (home page, nothing left the site)")
+    print(f"{'':<34} {'PASS' if ok else 'FAIL'} (home page, nothing left the site, no tap)")
 print("RESULT:", "all pass" if not fails else "FAILED: " + ", ".join(fails))
 srv.shutdown()
 sys.exit(1 if fails else 0)
