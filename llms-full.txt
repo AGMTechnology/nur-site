@@ -107,6 +107,75 @@ Sur l’App Store et Google Play.
 
 ---
 
+# Surah Al Falaq: Arabic Text, Transliteration and Meaning
+
+URL: https://sefyr.app/en/blog/surah-al-falaq/
+Language: en
+
+Al-Falaq is surah 113, or chapter 113, of the Quran, the holy book of Islam. It has five short verses. Its words ask Allah to protect the person who says them from harm. The scholars quoted below explain that harm: the harm in what He created, in the darkness, in magic and in envy. Here is its text in Arabic, in transliteration and in English, then what each verse says.
+
+## Surah al-Falaq in Arabic, transliteration and English
+
+Each verse is given in Arabic, then in transliteration: its words written in English letters. A letter with a line over it, like ū, is a long vowel. The sign ʿ and the letter ḥ, with a dot under it, stand for Arabic sounds that English does not have. The letter pairs dh, kh, gh, sh and th each stand for one sound. Then comes the verse’s meaning, written in plain words for this article: a simple translation, not a word-for-word one. Each verse is explained further down.
+
+قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ
+
+**1.** Transliteration: qul aʿūdhu birabbi l-falaqi. Meaning: “Say: I take shelter with the Lord of the daybreak.”
+
+مِن شَرِّ مَا خَلَقَ
+
+**2.** Transliteration: min sharri mā khalaqa. Meaning: “From the harm in what He created.”
+
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+
+**3.** Transliteration: wamin sharri ghāsiqin idhā waqaba. Meaning: “And from the harm of the darkness when it settles.”
+
+وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ
+
+**4.** Transliteration: wamin sharri l-nafāthāti fī l-ʿuqadi. Meaning: “And from the harm of those who blow on knots.”
+
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+
+**5.** Transliteration: wamin sharri ḥāsidin idhā ḥasada. Meaning: “And from the harm of an envier when he envies.”
+
+The five verses make one sentence: the first begins it, and the next four carry it on. This transliteration is the one used by Sefyr, an app for learning the Quran. It does not mark every sound of the recitation. To pronounce it well, also listen to the surah recited: the app plays it (see the end of the article).
+
+## What does “al-Falaq” mean?
+
+Al-Falaq means “the daybreak”: the moment the day begins. The word is in the first verse, where the transliteration writes it l-falaqi. Al is the word “the”. After birabbi it loses its a. The transliteration also writes a final vowel, i: l-falaqi. Ibn Kathīr was a scholar who wrote a commentary on the Quran verse by verse. He quotes several scholars who explain it this way: al-falaq is the morning. Some of them compare this word with another verse of the Quran, which says of Allah that He makes the day break (6:96). Here, (6:96) means surah 6, verse 96.
+
+Al-Falaq sits at the end of the Quran: it is the second to last of its 114 surahs. The Quran is also divided into 30 parts, and the last one is called Juz Amma: al-Falaq is in it. It comes right after al-Ikhlas, surah 112, and right before an-Nās, surah 114, which is the last.
+
+## What does each verse say?
+
+**Verse 1.** “Say: I take shelter with the Lord of the daybreak.” For Muslims, the Quran is the word of Allah. This “Say” is Allah’s command to the Prophet Muhammad ﷺ to say these words. That is how aṭ-Ṭabarī explains it, a scholar who also wrote a commentary on the Quran. To take shelter with someone is to ask for their protection. The “Lord of the daybreak” is Allah. One English translation of the Quran, by al-Hilali and Khan, adds His name in brackets: “with (Allâh), the Lord of the daybreak”.
+
+**Verse 2.** “From the harm in what He created.” “He” is Allah. Ibn Kathīr explains it in these words: “from the evil of all created things”. Here “evil” and “harm” stand for the same Arabic word, sharr. The next three verses then name three particular harms.
+
+**Verse 3.** “And from the harm of the darkness when it settles.” The Arabic word ghāsiq (ghāsiqin in the verse) means the night, and the verse speaks of the moment it comes with its darkness. That is the explanation most of the scholars quoted by Ibn Kathīr give. Others say that ghāsiq means the sun as it sets, a star or the moon.
+
+**Verse 4.** “And from the harm of those who blow on knots.” Several scholars quoted by Ibn Kathīr explain it in one word: the witches. Aṭ-Ṭabarī adds: they blow on the knots of a thread while they chant their spells.
+
+**Verse 5.** “And from the harm of an envier when he envies.” The envy this verse speaks of is wishing that a good thing would leave the person who has it. That is how al-Qurṭubī explains it, another scholar who wrote a commentary on the Quran. He also reports this point from other scholars: the envier does harm only when his envy shows in an act or a word.
+
+## Al-Falaq and an-Nās, the two surahs that ask for protection
+
+An-Nās, “mankind”, is surah 114. It begins with almost the same words: “Say: I take shelter with the Lord of all people” (114:1). The two surahs are very much alike. So they are given one shared name in Arabic, al-muʿawwidhatayn: “the two surahs in which shelter is sought with Allah”. That is what al-Mawdudi, a scholar who wrote a commentary on the Quran, writes.
+
+A hadith names them together. A hadith is a report of the Prophet’s ﷺ words or acts, handed down by the people who knew him. Hadiths are gathered in collections, such as those of two scholars named al-Bukhārī and Muslim, and each one has a number there. “Revealed” here means: sent down from Allah to the Prophet ﷺ. ʿUqbah ibn ʿĀmir was a companion of the Prophet ﷺ, which means someone who knew him and followed him. He reports that the Prophet ﷺ said to him: “Have you not seen the verses that were revealed tonight? Nothing like them has ever been seen.” And the Prophet ﷺ named these verses by their first words: those of al-Falaq and those of an-Nās (reported by Muslim, no. 814).
+
+Aisha was a wife of the Prophet ﷺ. She says that he recited al-Ikhlas, al-Falaq and an-Nās every night at bedtime (reported by al-Bukhārī, no. 5017). That moment of the evening is described in the article What to say before sleeping in Islam.
+
+## How to learn al-Falaq by heart
+
+Al-Falaq has five verses and twenty-three words. Verses 2 to 5 all hold the words min sharri, “from the harm”. From verse 3 on, wa, “and”, is joined to the front of them: wamin sharri. Look out for them: they come back four times. Listen to the surah several times, learn one verse at a time, then recite all five without looking. The next day, recite it from memory before you learn anything new. The whole method is in Sefyr’s article How to learn a surah fast. The other short surahs at the end of the Quran are in the list of the 37 surahs of Juz Amma.
+
+In the Sefyr app, the “Memorise sūrahs” part plays al-Falaq recited by the reciter al-Ḥuṣarī. Then you recite it from memory, and the app listens to your voice to check every word.
+
+Sefyr writes and checks its articles with an AI. Every verse and every hadith quoted is compared with its source before publication.
+
+---
+
 # What to Say Before Sleeping in Islam: Dua and Surahs
 
 URL: https://sefyr.app/en/blog/what-to-say-before-sleeping-in-islam/
@@ -920,6 +989,75 @@ So both reports put repeated sneezing down to a cold. For the first few sneezes,
 A sneeze lasts a second. These three lines turn it into thanks to Allah, followed by two good wishes between two people. They’re part of the sunnah, the example the Prophet ﷺ set in everyday life.
 
 In Sefyr, you learn “Yarḥamuka-llāh” in the Good manners door, along with the other sunnah phrases.
+
+---
+
+# Sourate Al Falaq : texte arabe, phonétique et traduction
+
+URL: https://sefyr.app/blog/sourate-al-falaq/
+Language: fr
+
+Al-Falaq est la sourate 113, c’est-à-dire le chapitre 113, du Coran, le livre saint de l’islam. Elle compte cinq versets courts. Ses mots demandent à Allah de protéger du mal celui qui les dit. Les savants cités plus bas expliquent ce mal : celui de ce qu’Il a créé, de l’obscurité, de la magie et de l’envie. Voici son texte en arabe, sa phonétique et son sens en français, puis ce que dit chaque verset.
+
+## La sourate al-Falaq en arabe, en phonétique et en français
+
+Chaque verset est donné en arabe, puis en phonétique : ses mots écrits en lettres latines. Une lettre surmontée d’un trait, comme ū, est une voyelle longue. Le signe ʿ et la lettre ḥ, marquée d’un point dessous, notent des sons de l’arabe qui n’existent pas en français. Les paires de lettres dh, kh, gh, sh et th notent chacune un seul son. Vient ensuite le sens du verset, écrit en mots simples pour cet article : c’est une traduction simple, pas mot pour mot. Chaque verset est expliqué plus bas.
+
+قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ
+
+**1.** Phonétique : qul aʿūdhu birabbi l-falaqi. Sens : « Dis : je cherche refuge auprès du Seigneur de l’aube. »
+
+مِن شَرِّ مَا خَلَقَ
+
+**2.** Phonétique : min sharri mā khalaqa. Sens : « Contre le mal de ce qu’Il a créé. »
+
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+
+**3.** Phonétique : wamin sharri ghāsiqin idhā waqaba. Sens : « Et contre le mal de l’obscurité quand elle s’étend. »
+
+وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ
+
+**4.** Phonétique : wamin sharri l-nafāthāti fī l-ʿuqadi. Sens : « Et contre le mal de celles qui soufflent sur les nœuds. »
+
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+
+**5.** Phonétique : wamin sharri ḥāsidin idhā ḥasada. Sens : « Et contre le mal de l’envieux quand il envie. »
+
+Les cinq versets forment une seule phrase : le premier la commence, les quatre suivants la continuent. Cette phonétique est celle de Sefyr, une application pour apprendre le Coran. Elle ne note pas tous les sons de la récitation. Pour bien prononcer, écoute aussi la sourate récitée : l’application la fait entendre (voir la fin de l’article).
+
+## Que veut dire « al-Falaq » ?
+
+Al-Falaq veut dire « l’aube » : le moment où le jour se lève. Le mot se trouve dans le premier verset, où la phonétique l’écrit l-falaqi. Al y est l’article, « le » ou « la ». Après birabbi, son « a » ne se prononce pas. La phonétique écrit aussi une voyelle finale, i : l-falaqi. Ibn Kathir était un savant qui a commenté le Coran verset par verset. Il cite plusieurs savants qui l’expliquent ainsi : al-falaq, c’est le matin. Certains d’entre eux rapprochent ce mot d’un autre verset du Coran, qui dit d’Allah qu’Il fait se lever l’aube (6:96). Ici, (6:96) veut dire sourate 6, verset 96.
+
+Al-Falaq se trouve à la fin du Coran : c’est l’avant-dernière de ses 114 sourates. Le Coran est aussi divisé en 30 parties, et la dernière s’appelle Juz Amma : al-Falaq en fait partie. Elle vient juste après al-Ikhlas, la sourate 112, et juste avant an-Nās, la sourate 114, qui est la dernière.
+
+## Que dit chaque verset ?
+
+**Verset 1.** « Dis : je cherche refuge auprès du Seigneur de l’aube. » Pour les musulmans, le Coran est la parole d’Allah. Ce « Dis » est l’ordre qu’Allah donne au Prophète Muhammad ﷺ de dire ces mots. C’est ce qu’explique at-Tabari, un savant qui a lui aussi commenté le Coran. Chercher refuge auprès de quelqu’un, c’est lui demander sa protection. Le « Seigneur de l’aube », c’est Allah : une traduction anglaise du Coran, celle d’al-Hilali et Khan, ajoute Son nom entre parenthèses.
+
+**Verset 2.** « Contre le mal de ce qu’Il a créé. » « Il », c’est Allah. Ce verset veut dire : contre le mal de toutes les choses créées, explique Ibn Kathir. Les trois versets suivants nomment ensuite trois maux précis.
+
+**Verset 3.** « Et contre le mal de l’obscurité quand elle s’étend. » Le mot arabe ghāsiq (ghāsiqin dans le verset) désigne la nuit, et le verset parle du moment où elle arrive avec son obscurité. C’est l’explication que donnent la plupart des savants cités par Ibn Kathir. D’autres disent que ghāsiq désigne le soleil qui se couche, une étoile ou la lune.
+
+**Verset 4.** « Et contre le mal de celles qui soufflent sur les nœuds. » Plusieurs savants cités par Ibn Kathir l’expliquent par un seul mot : les sorcières. At-Tabari précise : elles soufflent sur les nœuds d’un fil en prononçant leurs formules.
+
+**Verset 5.** « Et contre le mal de l’envieux quand il envie. » L’envie dont parle ce verset, c’est souhaiter qu’un bien disparaisse de chez celui qui l’a, explique al-Qourtoubi, un autre savant qui a commenté le Coran. Il rapporte aussi cette précision d’autres savants : l’envieux ne fait de mal que lorsque son envie se montre dans un acte ou une parole.
+
+## Al-Falaq et an-Nās, les deux sourates qui demandent protection
+
+An-Nās, « les hommes », est la sourate 114. Elle commence presque par les mêmes mots : « Dis : je cherche refuge auprès du Seigneur des hommes » (114:1). Les deux sourates se ressemblent beaucoup. On leur donne donc un seul nom en arabe, al-muʿawwidhatayn : « les deux sourates où l’on cherche refuge auprès d’Allah ». C’est ce qu’écrit al-Mawdoudi, un savant qui a commenté le Coran.
+
+Un hadith les cite ensemble. Un hadith est un récit sur les paroles ou les actes du Prophète ﷺ, transmis par ceux qui l’ont connu. Les hadiths sont réunis dans des recueils, comme ceux des savants al-Boukhari et Mouslim, et chacun y porte un numéro. « Révélés » veut dire ici : descendus d’Allah vers le Prophète ﷺ. Oqba ibn Amir était un compagnon du Prophète ﷺ, c’est-à-dire quelqu’un qui l’a connu et suivi. Il rapporte que le Prophète ﷺ lui a dit : « N’as-tu pas vu les versets qui ont été révélés cette nuit ? On n’en a jamais vu de pareils. » Et le Prophète ﷺ a nommé ces versets par leurs premiers mots : ceux d’al-Falaq et ceux d’an-Nās (rapporté par Mouslim, n° 814).
+
+Aïcha était une épouse du Prophète ﷺ. Elle raconte qu’il récitait al-Ikhlas, al-Falaq et an-Nās chaque soir, en allant se coucher (rapporté par al-Boukhari, n° 5017). Ce moment du soir est décrit dans l’article Que dire avant de dormir en islam.
+
+## Comment apprendre al-Falaq par cœur
+
+Al-Falaq compte cinq versets et vingt-trois mots. Les versets 2 à 5 contiennent tous les mots min sharri, « contre le mal de ». À partir du verset 3, ils sont précédés de wa, « et », collé au mot suivant : wamin sharri. Repère-les : ils reviennent quatre fois. Écoute la sourate plusieurs fois, apprends un verset à la fois, puis récite les cinq sans regarder. Le lendemain, récite-la de mémoire avant d’apprendre autre chose. Toute la méthode est dans l’article de Sefyr Comment apprendre une sourate rapidement. Les autres sourates courtes de la fin du Coran sont dans la liste des 37 sourates de Juz Amma.
+
+Dans l’application Sefyr, la partie « Mémoriser des sourates » te fait écouter al-Falaq récitée par le récitateur al-Ḥuṣarī. Puis tu la récites de mémoire, et l’application écoute ta voix pour vérifier chaque mot.
+
+Sefyr écrit et vérifie ses articles avec une IA. Chaque verset et chaque hadith cité est comparé à sa source avant la publication.
 
 ---
 
