@@ -40,6 +40,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [Conditions d’utilisation (French)](https://sefyr.app/conditions/): Les conditions d’utilisation de l’appli Sefyr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.
 
 ## Articles (English)
+- [Surah An Nas: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-an-nas/): The 6 verses of Surah An Nas in Arabic, in transliteration and in English, what each one means, and who “the whisperer” it speaks of is.
 - [Surah Al Falaq: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-falaq/): The 5 verses of Surah Al Falaq in Arabic, in transliteration and in English, what each one means, and what links it to Surah An Nas.
 - [What to Say Before Sleeping in Islam: Dua and Surahs](https://sefyr.app/en/blog/what-to-say-before-sleeping-in-islam/): Before sleeping, you say Bismika-llāhumma amūtu wa aḥyā. You also recite al-Ikhlas, al-Falaq and an-Nās. The words, what they mean, and their sources.
 - [Surah Al Ikhlas: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-ikhlas/): The 4 verses of Surah Al Ikhlas in Arabic, in transliteration and in English, what each one means, and the story of the man who loved to recite it.
@@ -54,6 +55,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [What to Say When Someone Sneezes in Islam](https://sefyr.app/en/blog/what-to-say-when-someone-sneezes-in-islam/): When someone sneezes, they say al-ḥamdu lillāh and you reply Yarḥamuka-llāh. Here are the words, what they mean, and what to do when someone keeps sneezing.
 
 ## Articles (French)
+- [Sourate An Nas : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-an-nas/): Les 6 versets de la sourate An Nas en arabe, en phonétique et en français, le sens de chacun, et qui est « le chuchoteur » dont elle parle.
 - [Sourate Al Falaq : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-falaq/): Les 5 versets de la sourate Al Falaq en arabe, en phonétique et en français, le sens de chacun, et ce qui la lie à la sourate An Nas.
 - [Que dire avant de dormir en islam : invocation et sourates](https://sefyr.app/blog/que-dire-avant-de-dormir-islam/): Avant de dormir, on dit « Bismika-llāhoumma amoūtou wa aḥyā ». On récite aussi al-Ikhlas, al-Falaq et an-Nās. Les mots, leur sens et leurs sources.
 - [Sourate Al Ikhlas : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-ikhlas/): Les 4 versets de la sourate Al Ikhlas en arabe, en phonétique et en français, le sens de chacun, et l’histoire de l’homme qui aimait la réciter.
