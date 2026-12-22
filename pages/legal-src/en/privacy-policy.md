@@ -7,7 +7,7 @@ permalink: /privacy-policy
 # Privacy Policy
 
 **Sefyr — Qur'an learning for the whole family**
-**Last updated: 28 November 2026**
+**Last updated: 22 December 2026**
 
 The [French version](fr/politique-de-confidentialite) of this policy is the reference. This English text is a faithful copy of it.
 
@@ -16,7 +16,9 @@ The [French version](fr/politique-de-confidentialite) of this policy is the refe
 ## The short version
 
 - **Sefyr works without an account.** You can install it, set up your family and
-  learn for as long as you like without giving us anything at all.
+  learn for as long as you like without giving us your name or your email address.
+  The app downloads part of its content: our host then receives your phone's IP
+  address (section 3.9).
 - **Recordings never leave your phone.** Not to us, not to anyone.
   They are stored in the app's private storage on your device and are never
   uploaded.
@@ -45,12 +47,14 @@ data controller for the information described below.
 
 ## 2. Sefyr works without an account
 
-This matters enough to be its own section. Sefyr is offline-first: your family's
-progress lives on your phone, and the app is complete without a server.
+This matters enough to be its own section. Your family's progress is saved on
+your phone. The app needs the internet for part of its content, which it
+downloads as you move along (section 3.9).
 
 If you never create an account:
 
-- We hold **nothing** about you or anyone in your household.
+- We have **neither your name, nor your email address, nor your family's progress**.
+- The app still connects to the internet to download files (section 3.9), look for an update (section 3.7), report a crash (section 3.5), check a subscription (section 3.6) and count the steps of getting started (section 3.8). Each time, the service that answers sees your phone's IP address.
 - Your family's plan, progress, recordings and settings stay on your device.
 - Losing or wiping the phone loses them, because there is no copy anywhere else.
 
@@ -135,6 +139,24 @@ Nothing else is ever sold inside the app.
 
 Each time it opens, the app asks Expo whether an update exists. The request carries an id drawn at random when the app was installed, your phone's operating system and the app's version. If the app crashed while starting, the next request also carries the text of that error. It says nothing about you or your household.
 
+### 3.8 Getting started
+
+When you open Sefyr for the first time, the app tells us how far getting started goes: it sends the name of the step reached, the kind of phone (iPhone or Android), the app's version and its language. **It sends no identifier: not your name, not your account, not your phone.** We keep only daily totals, which cannot lead back to anyone. They show us where getting started loses people, so we can improve it.
+
+### 3.9 The files the app downloads
+
+Part of Sefyr's content downloads as you move along: recitations, spoken explanations and, depending on your version of the app, stories and pictures. This happens with or without an account. A downloaded file stays on your phone.
+
+These files are held by Supabase, our host. Your phone's request first passes through Cloudflare, the network Supabase uses to deliver files. Supabase and Cloudflare receive:
+
+- your phone's **IP address**, from which the country and city you are in can be estimated;
+- the **name of the file**, which shows which surah or lesson it belongs to, and sometimes in which language;
+- **technical details**, such as the version of the app or of the phone's system.
+
+The request does not carry your account, your name, a learner's first name or any recording.
+
+Supabase records these requests in a technical log, with the time, the IP address and the estimated city. We can read that log for 7 days. We open it to find a fault and fix it.
+
 ---
 
 ## 4. What we do not collect
@@ -147,7 +169,7 @@ We think this list is as important as the one above.
   Firebase Analytics, no event stream of what a child did. This was a deliberate
   decision and it is written down in our engineering records, so that a future
   engineer reads it as a decision rather than as a gap.
-- **No location data.** Ever, in any form.
+- **No GPS.** The app never asks your phone where it is. But the IP address allows a country and a city to be estimated (section 3.9).
 - **No contacts, no photo library, no microphone access except while a learner
   is actively recording a recitation they chose to record.**
 - **No selling or sharing of personal information**, in the sense those terms
@@ -195,6 +217,8 @@ provides no way to do — write to us and we will delete it.
 | Storing your family's plan so it can be restored | Performance of a contract with you |
 | Crash reports | Our legitimate interest in a working app, balanced by scrubbing every identifier |
 | Subscription status | Performance of a contract with you |
+| Downloading the files for your lessons | Performance of a contract with you |
+| The technical log of those downloads | Our legitimate interest in finding faults and fixing them |
 
 Where a child's information is processed, it is provided by the holder of
 parental responsibility, who is our account holder.
@@ -207,13 +231,15 @@ We use a small number of processors, and we use them for one job each.
 
 | Processor | What they do | What they receive |
 |---|---|---|
-| **Supabase** | Authentication and the database holding your family's plan | Email address, hashed password, the plan document in section 3.2, and with Google sign-in the name and picture address of your Google account |
+| **Supabase** | Authentication, the database holding your family's plan, and the files the app downloads | Email address, hashed password, the plan document in section 3.2, and with Google sign-in the name and picture address of your Google account. For each download: the IP address, the file's name and technical details (section 3.9) |
+| **Cloudflare**, a processor for Supabase | The network that traffic between the app and Supabase passes through | That traffic, with your phone's IP address |
 | **Sentry** | Crash reports | Technical crash data, scrubbed of identifiers |
 | **RevenueCat** | Subscription status | A subscriber identifier, anonymous or your account's if you have one, and the store's purchase receipt |
 | **Resend** | Sending the code that lets you choose a new password | Your email address and the code, only when you ask for one |
 | **Expo** | App updates | A random installation id, the phone's operating system, the app's version and, after a crash at start-up, the error's text |
 | **Apple / Google** | Payment, sign-in if you choose it, and cancelling that sign-in when you delete your account | Whatever their own terms describe; we never see payment details |
 
+Supabase uses processors of its own, Cloudflare among them, and publishes [the list](https://supabase.com/legal/subprocessors).
 We do not give your data to anyone else. We would disclose it if compelled by a
 valid legal order, and we would tell you unless prohibited from doing so.
 
@@ -226,6 +252,8 @@ Recordings are stored only on your own device.
 
 We keep your account and its plan **for as long as your account exists**. When
 you delete your account, both are deleted (section 9). Two things stay, because neither can lead back to you: crash reports, which Sentry keeps for a limited time and then discards; and your subscription status at RevenueCat, under an identifier that no longer points to any account (write to us with your purchase receipt and we will have it erased).
+
+The technical log of downloads (section 3.9) is not filed under your account: deleting your account does not erase it. We can read it for 7 days.
 
 ---
 

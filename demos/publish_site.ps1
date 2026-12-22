@@ -15,7 +15,7 @@ robocopy $src $repo /MIR /XD .git /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
 git -C $repo add -A
 if (-not (git -C $repo status --porcelain)) { 'nothing changed'; exit 0 }
-git -C $repo commit -q -m $Message -m 'Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>'
+git -C $repo commit -q -m $Message -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 git -C $repo branch -M main
 git -C $repo push -q -u origin main
 git -C $repo log --oneline -1

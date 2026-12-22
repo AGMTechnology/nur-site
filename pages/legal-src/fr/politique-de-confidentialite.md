@@ -8,7 +8,7 @@ lang: fr
 # Politique de confidentialité
 
 **Sefyr — apprendre le Coran, pour toute la famille**
-**Dernière mise à jour : 28 novembre 2026**
+**Dernière mise à jour : 22 décembre 2026**
 
 Ce texte français est la version de référence. La [version anglaise](../privacy-policy) en est une traduction fidèle.
 
@@ -16,7 +16,7 @@ Ce texte français est la version de référence. La [version anglaise](../priva
 
 ## En bref
 
-- **Sefyr fonctionne sans compte.** Tu peux l’installer, créer ton foyer et apprendre aussi longtemps que tu veux sans rien nous donner.
+- **Sefyr fonctionne sans compte.** Tu peux l’installer, créer ton foyer et apprendre aussi longtemps que tu veux sans nous donner ton nom ni ton adresse e-mail. L’appli télécharge une partie de son contenu : notre hébergeur reçoit alors l’adresse IP de ton téléphone (section 3.9).
 - **Les enregistrements ne quittent jamais ton téléphone.** Ni vers nous, ni vers personne. Ils restent dans l’espace privé de l’appli sur ton appareil, et ne sont jamais envoyés.
 - **Un enfant n’a jamais de compte.** Seul un parent en a un. Tout ce que Sefyr sait d’un enfant, c’est son parent qui l’a saisi : un prénom et un âge.
 - **Pas de pub. Pas d’identifiant publicitaire. Aucun pistage du comportement des enfants.** Nous n’utilisons aucun outil d’analyse qui établit le profil des gens, et nous ne le ferons jamais pour des enfants.
@@ -36,11 +36,12 @@ Au sens du Règlement général sur la protection des données (RGPD), dans l’
 
 ## 2. Sefyr fonctionne sans compte
 
-Ce point mérite sa propre section. Sefyr fonctionne d’abord hors ligne : la progression de ton foyer vit sur ton téléphone, et l’appli est complète sans serveur.
+Ce point mérite sa propre section. La progression de ton foyer est enregistrée sur ton téléphone. L’appli a besoin d’internet pour une partie de son contenu, qu’elle télécharge au fil de ton parcours (section 3.9).
 
 Si tu ne crées jamais de compte :
 
-- Nous ne détenons **rien** sur toi ni sur personne de ton foyer.
+- Nous n’avons **ni ton nom, ni ton adresse e-mail, ni la progression de ton foyer**.
+- L’appli se connecte quand même à internet pour télécharger des fichiers (section 3.9), chercher une mise à jour (section 3.7), signaler un plantage (section 3.5), vérifier un abonnement (section 3.6) et compter les étapes de la mise en route (section 3.8). Chaque fois, le service qui répond voit l’adresse IP de ton téléphone.
 - Le plan, la progression, les enregistrements et les réglages de ton foyer restent sur ton appareil.
 - Perdre ou réinitialiser le téléphone les fait disparaître, car il n’en existe aucune copie ailleurs.
 
@@ -109,6 +110,24 @@ Rien d’autre n’est jamais vendu dans l’appli.
 
 À chaque lancement, l’appli demande à Expo s’il existe une mise à jour. La demande contient un identifiant tiré au hasard à l’installation, le système de ton téléphone et la version de l’appli. Si l’appli a planté au démarrage, la demande suivante contient aussi le texte de cette erreur. Elle ne dit rien de toi ni de ton foyer.
 
+### 3.8 Les étapes de la mise en route
+
+Quand tu ouvres Sefyr pour la première fois, l’appli nous indique jusqu’où va la mise en route : elle envoie le nom de l’étape atteinte, le type de téléphone (iPhone ou Android), la version de l’appli et sa langue. **Elle n’envoie aucun identifiant : ni ton nom, ni ton compte, ni ton téléphone.** Nous ne gardons que des totaux par jour, qui ne permettent de retrouver personne. Ils nous servent à voir où la mise en route perd des gens, pour l’améliorer.
+
+### 3.9 Les fichiers que l’appli télécharge
+
+Une partie du contenu de Sefyr se télécharge au fil de ton parcours : des récitations, des explications audio et, selon ta version de l’appli, des histoires et des images. Cela se passe avec ou sans compte. Un fichier téléchargé reste sur ton téléphone.
+
+Ces fichiers sont chez Supabase, notre hébergeur. La demande de ton téléphone passe d’abord par Cloudflare, le réseau que Supabase utilise pour distribuer les fichiers. Supabase et Cloudflare reçoivent :
+
+- l’**adresse IP** de ton téléphone, qui permet d’estimer le pays et la ville où tu te trouves ;
+- le **nom du fichier**, qui montre de quelle sourate ou de quelle leçon il s’agit, et parfois dans quelle langue ;
+- des **détails techniques**, par exemple la version de l’appli ou celle du système.
+
+La demande ne contient ni ton compte, ni ton nom, ni le prénom d’un apprenant, ni aucun enregistrement.
+
+Supabase note ces demandes dans un journal technique, avec l’heure, l’adresse IP et la ville estimée. Nous pouvons consulter ce journal pendant 7 jours. Nous l’ouvrons pour trouver une panne et la corriger.
+
 ---
 
 ## 4. Ce que nous ne collectons pas
@@ -117,7 +136,7 @@ Cette liste compte autant que la précédente.
 
 - **Pas de publicité.** Pas de pub, pas de régie publicitaire, pas d’identifiant publicitaire (IDFA, identifiant publicitaire Android), pas de kit de mesure publicitaire.
 - **Aucune analyse du comportement des enfants.** Pas de PostHog, pas d’Amplitude, pas de Firebase Analytics, aucun flux d’événements sur ce qu’un enfant a fait. C’est une décision délibérée, et elle est consignée dans nos documents techniques, pour qu’un futur développeur la lise comme une décision et non comme un oubli.
-- **Aucune donnée de localisation.** Jamais, sous aucune forme.
+- **Pas de GPS.** L’appli ne demande jamais à ton téléphone où il se trouve. Mais l’adresse IP permet d’estimer un pays et une ville (section 3.9).
 - **Pas de contacts, pas de photothèque, et pas d’accès au micro, sauf pendant l’enregistrement d’une récitation choisie par l’apprenant.**
 - **Aucune vente ni aucun partage de données personnelles**, au sens que ces termes ont dans le California Consumer Privacy Act ou toute loi comparable. Nous ne vendons pas de données, et nous ne les partageons pas pour de la publicité comportementale entre services.
 - **Pas de fonctions sociales, pas de messagerie, pas de recherche d’amis, aucun contenu échangé entre foyers.** La ligue affiche des prénoms et rien d’autre : pas de photo, pas de message, et aucun moyen de trouver ou de contacter quelqu’un.
@@ -148,6 +167,8 @@ Si tu penses qu’un enfant nous a donné des informations directement, ce que l
 | Stocker le plan de ton foyer pour pouvoir le restaurer | L’exécution d’un contrat avec toi |
 | Les rapports de plantage | Notre intérêt légitime à faire fonctionner l’appli, mis en balance par le retrait de chaque identifiant |
 | L’état de l’abonnement | L’exécution d’un contrat avec toi |
+| Télécharger les fichiers de ton parcours | L’exécution d’un contrat avec toi |
+| Le journal technique de ces téléchargements | Notre intérêt légitime à trouver les pannes et à les corriger |
 
 Quand des informations sur un enfant sont traitées, elles sont fournies par le titulaire de l’autorité parentale, qui est le titulaire de notre compte.
 
@@ -159,14 +180,15 @@ Nous faisons appel à un petit nombre de sous-traitants, chacun pour une seule t
 
 | Sous-traitant | Ce qu’il fait | Ce qu’il reçoit |
 |---|---|---|
-| **Supabase** | L’authentification, et la base de données qui contient le plan de ton foyer | L’adresse e-mail, le mot de passe haché, le document du plan décrit à la section 3.2, et avec la connexion Google le nom et l’adresse de la photo de ton compte Google |
+| **Supabase** | L’authentification, la base de données qui contient le plan de ton foyer, et les fichiers que l’appli télécharge | L’adresse e-mail, le mot de passe haché, le document du plan décrit à la section 3.2, et avec la connexion Google le nom et l’adresse de la photo de ton compte Google. Pour chaque téléchargement : l’adresse IP, le nom du fichier et des détails techniques (section 3.9) |
+| **Cloudflare**, sous-traitant de Supabase | Le réseau par lequel passent les échanges entre l’appli et Supabase | Ces échanges, avec l’adresse IP de ton téléphone |
 | **Sentry** | Les rapports de plantage | Des données techniques de plantage, débarrassées de tout identifiant |
 | **RevenueCat** | L’état de l’abonnement | Un identifiant d’abonné, anonyme ou celui de ton compte si tu en as un, et le reçu d’achat de la boutique |
 | **Resend** | L’envoi du code qui te permet de choisir un nouveau mot de passe | Ton adresse e-mail et le code, seulement quand tu en demandes un |
 | **Expo** | Les mises à jour de l’appli | Un identifiant d’installation tiré au hasard, le système du téléphone, la version de l’appli et, après un plantage au démarrage, le texte de l’erreur |
 | **Apple / Google** | Le paiement, la connexion si tu la choisis, et l’annulation de cette connexion quand tu supprimes ton compte | Ce que leurs propres conditions décrivent ; nous ne voyons jamais les données de paiement |
 
-Nous ne donnons tes données à personne d’autre. Nous les communiquerions si une décision de justice valable nous y obligeait, et nous te préviendrions, sauf si cela nous était interdit.
+Supabase fait appel à ses propres sous-traitants, dont Cloudflare, et en publie [la liste](https://supabase.com/legal/subprocessors). Nous ne donnons tes données à personne d’autre. Nous les communiquerions si une décision de justice valable nous y obligeait, et nous te préviendrions, sauf si cela nous était interdit.
 
 ---
 
@@ -175,6 +197,8 @@ Nous ne donnons tes données à personne d’autre. Nous les communiquerions si 
 Ton compte et le plan de ton foyer sont stockés sur l’infrastructure de Supabase. Les enregistrements ne sont stockés que sur ton propre appareil.
 
 Nous gardons ton compte et son plan **aussi longtemps que ton compte existe**. Quand tu supprimes ton compte, les deux sont effacés (section 9). Deux choses restent, parce qu’aucune ne permet de te retrouver : les rapports de plantage, que Sentry garde pendant une durée limitée puis supprime ; et l’état de ton abonnement chez RevenueCat, sous un identifiant qui ne renvoie plus à aucun compte (écris-nous avec ton reçu d’achat et nous le ferons effacer).
+
+Le journal technique des téléchargements (section 3.9) n’est pas rangé sous ton compte : supprimer ton compte ne l’efface pas. Nous pouvons le consulter pendant 7 jours.
 
 ---
 
