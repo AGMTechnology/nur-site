@@ -8,10 +8,12 @@ BLOG = os.path.join(HERE, '..', 'blog')
 PAGE = os.path.join(HERE, 'option-d', 'index.html')
 
 # newest first: the research's rank (SEO-BLOG-KEYWORDS-257 §4); the first three lead the blog
-ORDER = ['sourate-an-nas', 'sourate-al-falaq', 'que-dire-avant-de-dormir', 'sourate-al-ikhlas', 'que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
+ORDER = ['sourate-al-kawthar', 'sourate-an-nas', 'sourate-al-falaq', 'que-dire-avant-de-dormir', 'sourate-al-ikhlas', 'que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
 # pictures: Sefyr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
 # Arabic covers are copied from the app's data (quran-text.json 78:1, surah-meta.json 105)
 LOOK = {
+  # (nur-seo 2026-12-23) a letter cover: no Sefyr scene for this sūrah among the site's pictures; the Arabic is copied from the app's surah-meta.json (108)
+  'sourate-al-kawthar': {'typo': 'سُورَةُ الكَوۡثَرِ', 'gold': True},
   # (nur-seo 2026-12-22) a letter cover: no Sefyr scene for this sūrah among the site's pictures; the Arabic is copied from the app's surah-meta.json (114)
   'sourate-an-nas': {'typo': 'سُورَةُ النَّاسِ', 'gold': True},
   # (nur-seo 2026-12-15) a letter cover: no Sefyr scene for this sūrah among the site's pictures; the Arabic is copied from the app's surah-meta.json (113)
