@@ -8,7 +8,7 @@ lang: fr
 # Politique de confidentialité
 
 **Sefyr — apprendre le Coran, pour toute la famille**
-**Dernière mise à jour : 22 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 Ce texte français est la version de référence. La [version anglaise](../privacy-policy) en est une traduction fidèle.
 
@@ -41,7 +41,7 @@ Ce point mérite sa propre section. La progression de ton foyer est enregistrée
 Si tu ne crées jamais de compte :
 
 - Nous n’avons **ni ton nom, ni ton adresse e-mail, ni la progression de ton foyer**.
-- L’appli se connecte quand même à internet pour télécharger des fichiers (section 3.9), chercher une mise à jour (section 3.7), signaler un plantage (section 3.5), vérifier un abonnement (section 3.6) et compter les étapes de la mise en route (section 3.8). Chaque fois, le service qui répond voit l’adresse IP de ton téléphone.
+- L’appli se connecte quand même à internet pour télécharger des fichiers (section 3.9), chercher une mise à jour et vérifier que ta version est encore acceptée (section 3.7), signaler un plantage (section 3.5), vérifier un abonnement (section 3.6), compter les étapes de la mise en route (section 3.8) et compter son utilisation (section 3.10). Chaque fois, le service qui répond voit l’adresse IP de ton téléphone.
 - Le plan, la progression, les enregistrements et les réglages de ton foyer restent sur ton appareil.
 - Perdre ou réinitialiser le téléphone les fait disparaître, car il n’en existe aucune copie ailleurs.
 
@@ -110,6 +110,8 @@ Rien d’autre n’est jamais vendu dans l’appli.
 
 À chaque lancement, l’appli demande à Expo s’il existe une mise à jour. La demande contient un identifiant tiré au hasard à l’installation, le système de ton téléphone et la version de l’appli. Si l’appli a planté au démarrage, la demande suivante contient aussi le texte de cette erreur. Elle ne dit rien de toi ni de ton foyer.
 
+Quand tu ouvres l’appli ou que tu y reviens, elle demande aussi à notre serveur, chez Supabase, quelle est la plus ancienne version encore acceptée. Cette demande dit seulement si ton téléphone est un iPhone ou un Android. Si ta version est plus ancienne, l’appli te propose d’installer la nouvelle. Sans réponse, elle s’ouvre normalement.
+
 ### 3.8 Les étapes de la mise en route
 
 Quand tu ouvres Sefyr pour la première fois, l’appli nous indique jusqu’où va la mise en route : elle envoie le nom de l’étape atteinte, le type de téléphone (iPhone ou Android), la version de l’appli et sa langue. **Elle n’envoie aucun identifiant : ni ton nom, ni ton compte, ni ton téléphone.** Nous ne gardons que des totaux par jour, qui ne permettent de retrouver personne. Ils nous servent à voir où la mise en route perd des gens, pour l’améliorer.
@@ -127,6 +129,28 @@ Ces fichiers sont chez Supabase, notre hébergeur. La demande de ton téléphone
 La demande ne contient ni ton compte, ni ton nom, ni le prénom d’un apprenant, ni aucun enregistrement.
 
 Supabase note ces demandes dans un journal technique, avec l’heure, l’adresse IP et la ville estimée. Nous pouvons consulter ce journal pendant 7 jours. Nous l’ouvrons pour trouver une panne et la corriger.
+
+### 3.10 L’utilisation de l’appli
+
+Une fois par jour, l’appli nous signale :
+
+- qu’elle a été ouverte ;
+- qu’elle a montré la page d’abonnement.
+
+Si tous les apprenants du téléphone ont 18 ans ou plus, elle nous signale aussi, une fois par jour :
+
+- qu’une leçon a commencé ;
+- qu’une leçon est terminée ;
+- qu’une histoire est terminée ;
+- qu’une récitation a été enregistrée.
+
+**Un téléphone où un enfant apprend n’envoie jamais ces quatre dernières lignes.**
+
+Avec chaque signal, elle envoie le type de téléphone (iPhone ou Android), la langue de l’appli, et depuis combien de temps environ elle est installée : par exemple « de 4 à 7 jours ».
+
+**Elle n’envoie aucun identifiant : ni ton nom, ni ton compte, ni ton téléphone, ni le prénom d’un apprenant.** Elle ne dit pas de quelle leçon ni de quelle histoire il s’agit. L’enregistrement d’une récitation reste sur ton téléphone.
+
+Nous ne gardons que des totaux par jour, sans limite de durée. Ils nous servent à voir combien de téléphones reviennent et ce qui est utilisé, pour améliorer Sefyr. Supabase et Cloudflare reçoivent avec chaque signal ce qu’ils reçoivent pour un téléchargement : l’adresse IP de ton téléphone, l’heure et des détails techniques. Supabase les note dans le même journal (section 3.9). Nous n’en gardons rien avec ces totaux.
 
 ---
 
@@ -169,6 +193,8 @@ Si tu penses qu’un enfant nous a donné des informations directement, ce que l
 | L’état de l’abonnement | L’exécution d’un contrat avec toi |
 | Télécharger les fichiers de ton parcours | L’exécution d’un contrat avec toi |
 | Le journal technique de ces téléchargements | Notre intérêt légitime à trouver les pannes et à les corriger |
+| Vérifier que ta version de l’appli est encore acceptée | Notre intérêt légitime à faire fonctionner l’appli |
+| Compter les étapes de la mise en route et l’utilisation de l’appli | Notre intérêt légitime à améliorer l’appli, avec des totaux qui ne contiennent aucun identifiant |
 
 Quand des informations sur un enfant sont traitées, elles sont fournies par le titulaire de l’autorité parentale, qui est le titulaire de notre compte.
 
@@ -180,7 +206,7 @@ Nous faisons appel à un petit nombre de sous-traitants, chacun pour une seule t
 
 | Sous-traitant | Ce qu’il fait | Ce qu’il reçoit |
 |---|---|---|
-| **Supabase** | L’authentification, la base de données qui contient le plan de ton foyer, et les fichiers que l’appli télécharge | L’adresse e-mail, le mot de passe haché, le document du plan décrit à la section 3.2, et avec la connexion Google le nom et l’adresse de la photo de ton compte Google. Pour chaque téléchargement : l’adresse IP, le nom du fichier et des détails techniques (section 3.9) |
+| **Supabase** | L’authentification, la base de données qui contient le plan de ton foyer, et les fichiers que l’appli télécharge | L’adresse e-mail, le mot de passe haché, le document du plan décrit à la section 3.2, et avec la connexion Google le nom et l’adresse de la photo de ton compte Google. Pour chaque téléchargement : l’adresse IP, le nom du fichier et des détails techniques (section 3.9). Pour la vérification de ta version et pour chaque étape ou utilisation comptée : l’adresse IP, des détails techniques et ce que décrivent les sections 3.7, 3.8 et 3.10 |
 | **Cloudflare**, sous-traitant de Supabase | Le réseau par lequel passent les échanges entre l’appli et Supabase | Ces échanges, avec l’adresse IP de ton téléphone |
 | **Sentry** | Les rapports de plantage | Des données techniques de plantage, débarrassées de tout identifiant |
 | **RevenueCat** | L’état de l’abonnement | Un identifiant d’abonné, anonyme ou celui de ton compte si tu en as un, et le reçu d’achat de la boutique |
@@ -198,7 +224,7 @@ Ton compte et le plan de ton foyer sont stockés sur l’infrastructure de Supab
 
 Nous gardons ton compte et son plan **aussi longtemps que ton compte existe**. Quand tu supprimes ton compte, les deux sont effacés (section 9). Deux choses restent, parce qu’aucune ne permet de te retrouver : les rapports de plantage, que Sentry garde pendant une durée limitée puis supprime ; et l’état de ton abonnement chez RevenueCat, sous un identifiant qui ne renvoie plus à aucun compte (écris-nous avec ton reçu d’achat et nous le ferons effacer).
 
-Le journal technique des téléchargements (section 3.9) n’est pas rangé sous ton compte : supprimer ton compte ne l’efface pas. Nous pouvons le consulter pendant 7 jours.
+Le journal technique de Supabase (section 3.9) n’est pas rangé sous ton compte : supprimer ton compte ne l’efface pas. Nous pouvons le consulter pendant 7 jours. Les totaux des sections 3.8 et 3.10 ne le sont pas non plus : ce sont des nombres, et ils ne permettent de retrouver personne.
 
 ---
 
