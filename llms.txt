@@ -40,6 +40,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [Conditions d’utilisation (French)](https://sefyr.app/conditions/): Les conditions d’utilisation de l’appli Sefyr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.
 
 ## Articles (English)
+- [How to Read the Quran in Ramadan: a Simple Plan](https://sefyr.app/en/blog/how-to-read-the-quran-in-ramadan/): A plan for every level: one letter a day, one page a day, or the whole Quran in 29 days. And what to do when you have missed a day.
 - [Surah Al Asr: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-asr/): The 3 verses of Surah Al Asr in Arabic, in transliteration and in English, what each one means, and when the companions recited it to each other.
 - [Story of Prophet Ibrahim: the Fire, Ismail and the Kaaba](https://sefyr.app/en/blog/story-of-prophet-ibrahim/): Ibrahim broke the idols, Allah saved him from the fire, Zamzam sprang up for Hajar and Ismail, then he built the Kaaba: his story in the Quran and hadith.
 - [Surah Al Kawthar: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-kawthar/): The 3 verses of Surah Al Kawthar in Arabic, in transliteration and in English, what each one means, and what al-Kawthar is: a river in Paradise.
@@ -58,6 +59,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [What to Say When Someone Sneezes in Islam](https://sefyr.app/en/blog/what-to-say-when-someone-sneezes-in-islam/): When someone sneezes, they say al-ḥamdu lillāh and you reply Yarḥamuka-llāh. Here are the words, what they mean, and what to do when someone keeps sneezing.
 
 ## Articles (French)
+- [Lire le Coran pendant le Ramadan : un planning simple](https://sefyr.app/blog/lire-le-coran-pendant-le-ramadan/): Un planning pour chaque niveau : une lettre par jour, une page par jour ou le Coran entier en 29 jours. Et quoi faire quand tu as manqué un jour.
 - [Sourate Al Asr : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-asr/): Les 3 versets de la sourate Al Asr en arabe, en phonétique et en français, le sens de chacun, et quand les compagnons se la récitaient.
 - [Histoire du prophète Ibrahim : le feu, Ismaïl et la Kaaba](https://sefyr.app/blog/histoire-prophete-ibrahim/): Ibrahim brise les idoles, Allah le sauve du feu, Zamzam jaillit pour Hajar et Ismaïl, puis il bâtit la Kaaba : son histoire d’après le Coran et les hadiths.
 - [Sourate Al Kawthar : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-kawthar/): Les 3 versets de la sourate Al Kawthar en arabe, en phonétique et en français, le sens de chacun, et ce qu’est al-Kawthar, le fleuve du Paradis.
