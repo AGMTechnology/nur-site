@@ -40,6 +40,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [Conditions d’utilisation (French)](https://sefyr.app/conditions/): Les conditions d’utilisation de l’appli Sefyr : le compte, l’abonnement, tes enregistrements, et ce que chacun s’engage à faire.
 
 ## Articles (English)
+- [Why Ramadan Is the Month of the Quran: Verse 2:185](https://sefyr.app/en/blog/why-ramadan-is-the-month-of-the-quran/): Why Ramadan is the month of the Quran: what verse 2:185 says, how the Quran came down, and what the Prophet ﷺ did every night of the month.
 - [How to Prepare for Ramadan: 4 Weeks with the Quran](https://sefyr.app/en/blog/how-to-prepare-for-ramadan/): How to prepare for Ramadan in four weeks: a set time, one Arabic letter a day, a short surah to learn, and your Quran reading for each day.
 - [Ramadan 2027: Start Date, End Date and Eid al-Fitr](https://sefyr.app/en/blog/ramadan-2027-dates/): Ramadan 2027 is expected from Monday 8 February to Monday 8 March, and Eid on Tuesday 9 March. Who announces it, and why the date may change by a day.
 - [Surah Al Qadr: Arabic Text, Transliteration and Meaning](https://sefyr.app/en/blog/surah-al-qadr/): The 5 verses of Surah Al Qadr in Arabic, in transliteration and in English, what each one means, and when to look for the Night of Decree.
@@ -62,6 +63,7 @@ When the app listens to a recitation, it does so on the phone; recordings never 
 - [What to Say When Someone Sneezes in Islam](https://sefyr.app/en/blog/what-to-say-when-someone-sneezes-in-islam/): When someone sneezes, they say al-ḥamdu lillāh and you reply Yarḥamuka-llāh. Here are the words, what they mean, and what to do when someone keeps sneezing.
 
 ## Articles (French)
+- [Pourquoi le Ramadan est le mois du Coran : le verset 2:185](https://sefyr.app/blog/pourquoi-ramadan-mois-du-coran/): Pourquoi le Ramadan est le mois du Coran : ce que dit le verset 2:185, comment le Coran est descendu, et ce que faisait le Prophète ﷺ chaque nuit.
 - [Comment préparer le Ramadan : 4 semaines avec le Coran](https://sefyr.app/blog/comment-preparer-le-ramadan/): Comment préparer le Ramadan en quatre semaines : un moment fixe, une lettre par jour, une courte sourate et ta lecture du Coran pour chaque jour.
 - [Ramadan 2027 : dates du début, de la fin et de l’Aïd](https://sefyr.app/blog/ramadan-2027-date/): Le Ramadan 2027 est attendu du lundi 8 février au lundi 8 mars, et l’Aïd le mardi 9 mars. Qui l’annonce, et pourquoi la date peut changer d’un jour.
 - [Sourate Al Qadr : texte arabe, phonétique et traduction](https://sefyr.app/blog/sourate-al-qadr/): Les 5 versets de la sourate Al Qadr en arabe, en phonétique et en français, le sens de chacun, et quand chercher la Nuit du Destin.
