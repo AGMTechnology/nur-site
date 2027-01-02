@@ -8,11 +8,12 @@ BLOG = os.path.join(HERE, '..', 'blog')
 PAGE = os.path.join(HERE, 'option-d', 'index.html')
 
 # newest first: the research's rank (SEO-BLOG-KEYWORDS-257 §4); the first three lead the blog
-ORDER = ['preparer-ramadan-coran', 'ramadan-2027-dates', 'sourate-al-qadr', 'coran-ramadan', 'sourate-al-asr', 'prophete-ibrahim', 'sourate-al-kawthar', 'sourate-an-nas', 'sourate-al-falaq', 'que-dire-avant-de-dormir', 'sourate-al-ikhlas', 'que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
+ORDER = ['coran-revele-ramadan', 'preparer-ramadan-coran', 'ramadan-2027-dates', 'sourate-al-qadr', 'coran-ramadan', 'sourate-al-asr', 'prophete-ibrahim', 'sourate-al-kawthar', 'sourate-an-nas', 'sourate-al-falaq', 'que-dire-avant-de-dormir', 'sourate-al-ikhlas', 'que-dire-avant-de-manger', 'apprendre-sourate', 'juz-amma', 'alphabet-arabe', 'lire-le-coran-debutant', 'memoriser-sans-oublier', 'sourate-al-fil', 'prophete-youssouf', 'eternuer-islam']
 # pictures: Sefyr's own art only (the app's story pages and Sunnah scenes); a letter cover where none fits.
 # Arabic covers are copied from the app's data (quran-text.json 78:1, surah-meta.json 105)
 LOOK = {
   # (nur-seo 2027-01-01) a letter cover; the Arabic is copied from the app's quran-text.json (2:185)
+  'coran-revele-ramadan': {'typo': 'أُنزِلَ فِيهِ ٱلۡقُرۡءَانُ', 'gold': True},
   'preparer-ramadan-coran': {'typo': 'رَمَضَانَ'},
   # (nur-seo 2026-12-31) a letter cover, « the crescents »; the Arabic is copied from the app's quran-text.json (2:189)
   'ramadan-2027-dates': {'typo': 'ٱلۡأَهِلَّةِ', 'gold': True},
